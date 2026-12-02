@@ -268,9 +268,13 @@ export function createClient(options: ClientOptions): Client {
             if (!res.body) throw new Error('Missing response body');
 
             if (!contentType) throw new Error('Missing response content-type');
+            // Media types are case-insensitive (RFC 9110 §8.3.1)
+            const normalizedContentType = contentType.toLowerCase();
             if (
-              !contentType.includes('application/graphql-response+json') &&
-              !contentType.includes('application/json')
+              !normalizedContentType.includes(
+                'application/graphql-response+json',
+              ) &&
+              !normalizedContentType.includes('application/json')
             ) {
               throw new Error(
                 `Unsupported response content-type ${contentType}`,
