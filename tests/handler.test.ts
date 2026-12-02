@@ -1,5 +1,11 @@
 import { vi, it, expect } from 'vitest';
-import { GraphQLError } from 'graphql';
+import {
+  GraphQLError,
+  GraphQLNonNull,
+  GraphQLObjectType,
+  GraphQLSchema,
+  GraphQLString,
+} from 'graphql';
 import { createTHandler } from './thandler';
 import { schema } from './fixtures/simple';
 
@@ -461,4 +467,119 @@ it('should accept both utf-8 and utf8 charsets ', async () => {
       },
     ]
   `);
+});
+
+it('should accept reordered and quoted Content-Type parameters', async () => {
+  const { handler } = createTHandler();
+  const body = JSON.stringify({ query: '{ hello }' });
+
+  for (const contentType of [
+    'application/json; charset=utf-8; v=1',
+    'application/json; v=1; charset=utf-8',
+    'application/json; v=1',
+    'application/json; charset="utf-8"',
+  ]) {
+    await expect(
+      handler({
+        method: 'POST',
+        url: 'http://localhost',
+        headers: {
+          accept: 'application/json',
+          'content-type': contentType,
+        },
+        body,
+        raw: null,
+        context: null,
+      }),
+    ).resolves.toEqual([
+      '{"data":{"hello":"world"}}',
+      {
+        headers: {
+          'content-type': 'application/json; charset=utf-8',
+        },
+        status: 200,
+        statusText: 'OK',
+      },
+    ]);
+  }
+});
+
+it('should accept quoted charset in Accept', async () => {
+  const { request } = createTHandler();
+
+  await expect(
+    request(
+      'GET',
+      { query: '{ __typename }' },
+      { accept: 'application/json; charset="utf-8"' },
+    ),
+  ).resolves.toEqual([
+    '{"data":{"__typename":"Query"}}',
+    {
+      headers: {
+        'content-type': 'application/json; charset=utf-8',
+      },
+      status: 200,
+      statusText: 'OK',
+    },
+  ]);
+});
+
+it('should not truncate GET query strings at a second "?"', async () => {
+  const echoSchema = new GraphQLSchema({
+    query: new GraphQLObjectType({
+      name: 'Query',
+      fields: {
+        hello: {
+          type: new GraphQLNonNull(GraphQLString),
+          args: { q: { type: GraphQLString } },
+          resolve: (_src, { q }: { q?: string | null }) => q ?? 'world',
+        },
+      },
+    }),
+  });
+  const { handler } = createTHandler({ schema: echoSchema });
+
+  await expect(
+    handler({
+      method: 'GET',
+      // encodeURI keeps a literal "?" in the query component
+      url: encodeURI('http://localhost?query={hello(q:"why?")}'),
+      headers: { accept: 'application/json' },
+      body: null,
+      raw: null,
+      context: null,
+    }),
+  ).resolves.toEqual([
+    '{"data":{"hello":"why?"}}',
+    {
+      headers: {
+        'content-type': 'application/json; charset=utf-8',
+      },
+      status: 200,
+      statusText: 'OK',
+    },
+  ]);
+
+  await expect(
+    handler({
+      method: 'GET',
+      url: encodeURI(
+        'http://localhost?variables={"q":"why?"}&query=query($q:String){hello(q:$q)}',
+      ),
+      headers: { accept: 'application/json' },
+      body: null,
+      raw: null,
+      context: null,
+    }),
+  ).resolves.toEqual([
+    '{"data":{"hello":"why?"}}',
+    {
+      headers: {
+        'content-type': 'application/json; charset=utf-8',
+      },
+      status: 200,
+      statusText: 'OK',
+    },
+  ]);
 });
