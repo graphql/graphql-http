@@ -94,3 +94,40 @@ it('should report invalid request', async () => {
 
   await expect(request).rejects.toBeInstanceOf(NetworkError);
 });
+
+it('should accept case-insensitive response Content-Type media types', async () => {
+  // Headers.get() lowercases values in the Fetch API, so use a custom
+  // response whose get() returns the mixed-case type from the issue.
+  const body = JSON.stringify({ data: { hello: 'world' } });
+  const fetchFn = async () => {
+    const res = new Response(body, {
+      status: 200,
+      headers: { 'content-type': 'application/graphql-response+json' },
+    });
+    return new Proxy(res, {
+      get(target, prop, receiver) {
+        if (prop === 'headers') {
+          return {
+            get(name: string) {
+              if (name.toLowerCase() === 'content-type') {
+                return 'Application/GraphQL-Response+JSON';
+              }
+              return target.headers.get(name);
+            },
+          };
+        }
+        const value = Reflect.get(target, prop, receiver);
+        return typeof value === 'function' ? value.bind(target) : value;
+      },
+    });
+  };
+
+  const client = createClient({
+    url: 'http://localhost',
+    fetchFn,
+  });
+
+  const [request] = texecute(client, { query: '{ hello }' });
+
+  await expect(request).resolves.toEqual({ data: { hello: 'world' } });
+});
