@@ -219,20 +219,21 @@ export async function parseRequestParams<
     ];
   }
 
-  const [
-    mediaType,
-    charset = 'charset=utf-8', // utf-8 is assumed when not specified. this parameter is either "charset" or "boundary" (https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Length)
-  ] = (getHeader(req, 'content-type') || '')
+  // media-type parameters are unordered and values may be quoted (RFC 9110 §8.3.1)
+  const [mediaType, ...contentTypeParams] = (getHeader(req, 'content-type') || '')
     .replace(/\s/g, '')
     .toLowerCase()
     .split(';');
+  const charset = getCharsetParam(contentTypeParams); // utf-8 is assumed when not specified
 
   const partParams: Partial<RequestParams> = {};
   switch (true) {
     case method === 'GET': {
       // TODO: what if content-type is specified and is not application/x-www-form-urlencoded?
       try {
-        const [, search] = req.url.split('?');
+        // slice after the first "?" so a literal "?" in the query is not truncated
+        const q = req.url.indexOf('?');
+        const search = q === -1 ? '' : req.url.slice(q + 1);
         const searchParams = new URLSearchParams(search);
         partParams.operationName =
           searchParams.get('operationName') ?? undefined;
@@ -580,8 +581,7 @@ export function createHandler<
       // accept-charset became obsolete, shouldnt be used (https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Accept-Charset)
       // TODO: handle the weight parameter "q"
       const [mediaType, ...params] = accept.split(';');
-      const charset =
-        params?.find((param) => param.includes('charset=')) || 'charset=utf-8'; // utf-8 is assumed when not specified;
+      const charset = getCharsetParam(params); // utf-8 is assumed when not specified
 
       if (
         mediaType === 'application/graphql-response+json' &&
@@ -843,6 +843,24 @@ function makeResponse(
       },
     },
   ];
+}
+
+/**
+ * Finds the charset media-type parameter by name (parameters are unordered per
+ * RFC 9110 §8.3.1) and unquotes a quoted-string value when present.
+ * Defaults to `charset=utf-8` when the parameter is omitted.
+ */
+function getCharsetParam(params: string[]): string {
+  const raw =
+    params.find((param) => param.startsWith('charset=')) || 'charset=utf-8';
+  const value = raw.slice('charset='.length);
+  if (
+    (value.startsWith('"') && value.endsWith('"')) ||
+    (value.startsWith("'") && value.endsWith("'"))
+  ) {
+    return `charset=${value.slice(1, -1)}`;
+  }
+  return raw;
 }
 
 function getHeader(
