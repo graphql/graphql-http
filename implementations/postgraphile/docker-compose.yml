@@ -1,6 +1,6 @@
 services:
   database:
-    image: postgres:15
+    image: postgres:19
     environment:
       - POSTGRES_HOST_AUTH_METHOD=trust
     healthcheck:
@@ -14,12 +14,10 @@ services:
       database:
         condition: service_healthy
     environment:
-      - PGHOST=database
-      - PGUSER=postgres
       - PORT=${PORT}
     ports:
       - ${PORT}:${PORT}
-    entrypoint: postgraphile --host 0.0.0.0 --port ${PORT}
+    entrypoint: postgraphile --preset postgraphile/presets/amber --connection postgres://postgres@database/postgres --host 0.0.0.0 --port ${PORT}
     healthcheck:
       test: 'curl -f -H "content-type: application/json" -d ''{ "query": "{ __typename }" }'' http://localhost:$$PORT/graphql || exit 1'
       interval: 3s

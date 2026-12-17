@@ -1,3 +1,3 @@
-FROM node:18
+FROM node:26.15.0
 
-RUN npm install -g postgraphile@4
+RUN npm install -g postgraphile@5.3.0
