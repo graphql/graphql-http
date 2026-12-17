@@ -21,9 +21,11 @@
 
 ### HandlerOptions
 
-Ƭ **HandlerOptions**<`Context`\>: [`HandlerOptions`](../interfaces/handler.HandlerOptions.md)<`HttpRequest`, [`RequestContext`](../interfaces/use_uWebSockets.RequestContext.md), `Context`\>
+Ƭ **HandlerOptions**<`Context`\>: [`HandlerOptions`](../interfaces/handler.HandlerOptions.md)<`HttpRequest`, [`RequestContext`](../interfaces/use_uWebSockets.RequestContext.md), `Context`\> & `BodyOptions`
 
 Handler options when using the http adapter.
+
+`maxBodySize` sets the maximum request body size in bytes. The default is 1 MiB (1048576 bytes). Larger bodies receive a 413 Payload Too Large response.
 
 #### Type parameters
 
@@ -86,7 +88,7 @@ ___
 
 ### parseRequestParams
 
-▸ **parseRequestParams**(`req`, `res`, `abortedRef`): `Promise`<[`RequestParams`](../interfaces/common.RequestParams.md) \| ``null``\>
+▸ **parseRequestParams**(`req`, `res`, `abortedRef`, `options?`): `Promise`<[`RequestParams`](../interfaces/common.RequestParams.md) \| ``null``\>
 
 The GraphQL over HTTP spec compliant request parser for an incoming GraphQL request.
 
@@ -144,6 +146,7 @@ uWS
 | `res` | `HttpResponse` |
 | `abortedRef` | `Object` |
 | `abortedRef.current` | `boolean` |
+| `options` | `{ maxBodySize?: number }` |
 
 #### Returns
 

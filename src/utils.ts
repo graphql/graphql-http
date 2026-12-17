@@ -6,6 +6,24 @@
 
 import type { ExecutionResult } from 'graphql';
 
+export const defaultMaxBodySize = 1024 * 1024;
+
+export interface BodyOptions {
+  /**
+   * The maximum request body size in bytes. Larger bodies receive a
+   * 413 Payload Too Large response. Defaults to 1 MiB (1048576 bytes).
+   */
+  maxBodySize?: number;
+}
+
+/** @private */
+export class PayloadTooLarge extends Error {
+  readonly response = [
+    null,
+    { status: 413, statusText: 'Payload Too Large' },
+  ] as const;
+}
+
 /** @private */
 export function extendedTypeof(
   val: unknown,

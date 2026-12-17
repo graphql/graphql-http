@@ -6,6 +6,8 @@ import { serverAudits } from '../src/audits';
 import { schema } from './fixtures/simple';
 
 import http from 'http';
+import http2 from 'http2';
+import { createHandler as createHttp2Handler } from '../src/use/http2';
 import { createHandler as createHttpHandler } from '../src/use/http';
 import express from 'express';
 import { createHandler as createExpressHandler } from '../src/use/express';
@@ -13,7 +15,10 @@ import fastify from 'fastify';
 import { createHandler as createFastifyHandler } from '../src/use/fastify';
 import Koa from 'koa';
 import mount from 'koa-mount';
-import { createHandler as createKoaHandler } from '../src/use/koa';
+import {
+  createHandler as createKoaHandler,
+  parseRequestParams as parseKoaRequestParams,
+} from '../src/use/koa';
 import uWS from 'uWebSockets.js';
 import { createHandler as createUWSHandler } from '../src/use/uWebSockets';
 import { createHandler as createFetchHandler } from '../src/use/fetch';
@@ -54,11 +59,59 @@ function startDisposableServer(
   return [url, port, dispose];
 }
 
+const body = JSON.stringify({ query: '{ hello } # é' });
+const maxBodySize = Buffer.byteLength(body);
+const headers = { 'content-type': 'application/json' };
+
+function testBodySize(url: () => string) {
+  it('should accept a body at the size limit', async () => {
+    const res = await fetch(url(), { method: 'POST', headers, body });
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ data: { hello: 'world' } });
+  });
+
+  it.each(['content-length', 'chunked'])(
+    'should respond with 413 before the body ends (%s)',
+    async (transfer) => {
+      const status = await new Promise((resolve, reject) => {
+        const req = http.request(url(), { method: 'POST', headers });
+        req.on('error', reject);
+        req.on('response', (res) => {
+          resolve(res.statusCode);
+          req.destroy();
+        });
+        if (transfer === 'content-length') {
+          req.setHeader('content-length', maxBodySize + 1);
+          req.flushHeaders();
+        } else {
+          req.write(body);
+          req.write(' ');
+        }
+      });
+      expect(status).toBe(413);
+    },
+  );
+}
+
 describe('http', () => {
   const [url, , dispose] = startDisposableServer(
     http.createServer(createHttpHandler({ schema })),
   );
   afterAll(dispose);
+
+  const [limitedUrl] = startDisposableServer(
+    http.createServer(createHttpHandler({ schema, maxBodySize })),
+  );
+  testBodySize(() => limitedUrl);
+
+  it('should limit request bodies to 1 MiB by default', async () => {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers,
+      body: body.padEnd(1024 * 1024 + 1),
+    });
+    expect(res.status).toBe(413);
+  });
 
   for (const audit of serverAudits({ url, fetchFn: fetch })) {
     it(audit.name, async () => {
@@ -94,6 +147,27 @@ describe('http', () => {
 });
 
 describe('http2', () => {
+  it('should respond with 413 when the body exceeds the size limit', async () => {
+    const server = http2
+      .createServer(createHttp2Handler({ schema, maxBodySize }))
+      .listen(0);
+    const { port } = server.address() as net.AddressInfo;
+    const client = http2.connect(`http://localhost:${port}`);
+    try {
+      const status = await new Promise((resolve, reject) => {
+        const req = client.request({ ':method': 'POST', ...headers });
+        req.on('error', reject);
+        req.on('response', (headers) => resolve(headers[':status']));
+        req.write(body);
+        req.end(' ');
+      });
+      expect(status).toBe(413);
+    } finally {
+      client.destroy();
+      server.close();
+    }
+  });
+
   it.todo('should pass all server audits');
   it.todo('should allow manipulating the response from the request context');
 });
@@ -101,6 +175,8 @@ describe('http2', () => {
 describe('express', () => {
   const app = express();
   app.all('/', createExpressHandler({ schema }));
+  app.post('/limited', createExpressHandler({ schema, maxBodySize }));
+  testBodySize(() => url + '/limited');
 
   const [url, , dispose] = startDisposableServer(app.listen(0));
   afterAll(dispose);
@@ -262,6 +338,17 @@ describe('fastify', () => {
 describe('fetch', () => {
   const handler = createFetchHandler({ schema });
 
+  it('should respond with 413 for an oversized Content-Length', async () => {
+    const req = new Request('http://localhost', {
+      method: 'POST',
+      headers: { ...headers, 'content-length': String(maxBodySize + 1) },
+      body,
+    });
+    const res = await createFetchHandler({ schema, maxBodySize })(req);
+    expect(res.status).toBe(413);
+    expect(req.bodyUsed).toBe(false);
+  });
+
   for (const audit of serverAudits({
     url: 'http://localhost',
     fetchFn: (input: any, init: any) => handler(new Request(input, init)),
@@ -277,10 +364,26 @@ describe('fetch', () => {
 
 describe('koa', () => {
   const app = new Koa();
+  app.use(async (ctx, next) => {
+    if (ctx.path !== '/parse') return next();
+    const params = await parseKoaRequestParams(ctx, { maxBodySize });
+    if (params) ctx.body = params;
+  });
+  app.use(mount('/limited', createKoaHandler({ schema, maxBodySize })));
   app.use(mount('/', createKoaHandler({ schema })));
+  testBodySize(() => url + '/limited');
 
   const [url, , dispose] = startDisposableServer(app.listen(0));
   afterAll(dispose);
+
+  it('should apply the size limit when parsing request parameters directly', async () => {
+    const res = await fetch(url + '/parse', {
+      method: 'POST',
+      headers,
+      body: body + ' ',
+    });
+    expect(res.status).toBe(413);
+  });
 
   for (const audit of serverAudits({ url, fetchFn: fetch })) {
     it(audit.name, async () => {
@@ -321,7 +424,7 @@ describe('koa', () => {
 
 describe('uWebSockets.js', () => {
   let url = '';
-  let appListenSocket: uWS.us_listen_socket;
+  const app = uWS.App();
   beforeAll(async () => {
     // get available port by starting a temporary server
     const [availableUrl, availablePort, dispose] = startDisposableServer(
@@ -330,22 +433,24 @@ describe('uWebSockets.js', () => {
     await dispose();
     url = availableUrl;
 
-    new Promise<void>((resolve, reject) => {
-      uWS
-        .App()
+    await new Promise<void>((resolve, reject) => {
+      app
         .any('/', createUWSHandler({ schema }))
+        .post('/limited', createUWSHandler({ schema, maxBodySize }))
         .listen(availablePort, (listenSocket) => {
           if (!listenSocket) {
             reject(new Error('Unavailable uWS listen socket'));
           } else {
-            appListenSocket = listenSocket;
             resolve();
           }
         });
     });
   });
 
-  afterAll(() => uWS.us_listen_socket_close(appListenSocket));
+  afterAll(() => {
+    app.close();
+  });
+  testBodySize(() => url + '/limited');
 
   for (const audit of serverAudits({ url: () => url, fetchFn: fetch })) {
     it(audit.name, async () => {

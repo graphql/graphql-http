@@ -51,6 +51,10 @@ const schema = new GraphQLSchema({
 
 #### Start the server
 
+The HTTP, HTTP/2, Express, Koa and uWebSockets.js adapters read up to 1 MiB (1048576 bytes) per request by default. Larger bodies receive `413 Payload Too Large`. Set `maxBodySize` in bytes to change the limit, for example `createHandler({ schema, maxBodySize: 2 * 1024 * 1024 })`.
+
+The Fetch adapter checks only the declared `Content-Length`. If middleware parses the body first, configure its limit too. For Fastify, use `bodyLimit`.
+
 ##### With [`http`](https://nodejs.org/api/http.html)
 
 ```js
@@ -688,7 +692,8 @@ const handler = createHandler({
 Authenticate the user early, before reaching `graphql-http`. This is the recommended approach because no GraphQL preparations or operations are executed if the user is not authorized.
 
 ```js
-import { createHandler } from 'graphql-http';
+import http from 'http';
+import { createHandler } from 'graphql-http/lib/use/http';
 import {
   schema,
   getUserFromCookies,
@@ -721,19 +726,7 @@ const server = http.createServer(async (req, res) => {
       return res.writeHead(401, 'Unauthorized').end();
     }
 
-    const [body, init] = await handler({
-      url: req.url,
-      method: req.method,
-      headers: req.headers,
-      body: () =>
-        new Promise((resolve) => {
-          let body = '';
-          req.on('data', (chunk) => (body += chunk));
-          req.on('end', () => resolve(body));
-        }),
-      raw: req,
-    });
-    res.writeHead(init.status, init.statusText, init.headers).end(body);
+    await handler(req, res);
   } catch (err) {
     res.writeHead(500).end(err.message);
   }

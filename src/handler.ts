@@ -19,7 +19,12 @@ import {
   GraphQLError,
 } from 'graphql';
 import { RequestParams } from './common';
-import { isAsyncIterable, isExecutionResult, isObject } from './utils';
+import {
+  isAsyncIterable,
+  isExecutionResult,
+  isObject,
+  PayloadTooLarge,
+} from './utils';
 
 /**
  * The incoming request headers the implementing server should provide.
@@ -258,6 +263,7 @@ export async function parseRequestParams<
           typeof req.body === 'function' ? await req.body() : req.body;
         data = typeof body === 'string' ? JSON.parse(body) : body;
       } catch (err) {
+        if (err instanceof PayloadTooLarge) return err.response;
         throw new Error('Unparsable JSON body');
       }
       if (!isObject(data)) {
@@ -524,15 +530,21 @@ export type Handler<RequestRaw = unknown, RequestContext = unknown> = (
  *   }
  *
  *   try {
+ *     const chunks = [];
+ *     let size = 0;
+ *     for await (const chunk of req.iterator({ destroyOnReturn: false })) {
+ *       size += chunk.byteLength;
+ *       if (size > 1024 * 1024) {
+ *         req.resume();
+ *         return res.writeHead(413).end();
+ *       }
+ *       chunks.push(chunk);
+ *     }
  *     const [body, init] = await handler({
  *       url: req.url,
  *       method: req.method,
  *       headers: req.headers,
- *       body: () => new Promise((resolve) => {
- *         let body = '';
- *         req.on('data', (chunk) => (body += chunk));
- *         req.on('end', () => resolve(body));
- *       }),
+ *       body: Buffer.concat(chunks).toString(),
  *       raw: req,
  *     });
  *     res.writeHead(init.status, init.statusText, init.headers).end(body);
@@ -623,6 +635,7 @@ export function createHandler<
       if (isResponse(paramsOrRes)) return paramsOrRes;
       params = paramsOrRes;
     } catch (err) {
+      if (err instanceof PayloadTooLarge) return err.response;
       return makeResponse(err, acceptedMediaType, formatError);
     }
 

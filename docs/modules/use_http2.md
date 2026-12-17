@@ -21,9 +21,11 @@
 
 ### HandlerOptions
 
-Ƭ **HandlerOptions**<`Context`\>: [`HandlerOptions`](../interfaces/handler.HandlerOptions.md)<`Http2ServerRequest`, [`RequestContext`](../interfaces/use_http2.RequestContext.md), `Context`\>
+Ƭ **HandlerOptions**<`Context`\>: [`HandlerOptions`](../interfaces/handler.HandlerOptions.md)<`Http2ServerRequest`, [`RequestContext`](../interfaces/use_http2.RequestContext.md), `Context`\> & `BodyOptions`
 
 Handler options when using the http adapter.
+
+`maxBodySize` sets the maximum request body size in bytes. The default is 1 MiB (1048576 bytes). Larger bodies receive a 413 Payload Too Large response.
 
 #### Type parameters
 
@@ -96,7 +98,7 @@ ___
 
 ### parseRequestParams
 
-▸ **parseRequestParams**(`req`, `res`): `Promise`<[`RequestParams`](../interfaces/common.RequestParams.md) \| ``null``\>
+▸ **parseRequestParams**(`req`, `res`, `options?`): `Promise`<[`RequestParams`](../interfaces/common.RequestParams.md) \| ``null``\>
 
 The GraphQL over HTTP spec compliant request parser for an incoming GraphQL request.
 
@@ -155,6 +157,7 @@ console.log('Listening to port 4000');
 | :------ | :------ |
 | `req` | `Http2ServerRequest` |
 | `res` | `Http2ServerResponse` |
+| `options` | `{ maxBodySize?: number }` |
 
 #### Returns
 
