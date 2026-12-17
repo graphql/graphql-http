@@ -21,9 +21,11 @@
 
 ### HandlerOptions
 
-Ƭ **HandlerOptions**<`Context`\>: [`HandlerOptions`](../interfaces/handler.HandlerOptions.md)<`Request`, [`FetchAPI`](../interfaces/use_fetch.FetchAPI.md), `Context`\>
+Ƭ **HandlerOptions**<`Context`\>: [`HandlerOptions`](../interfaces/handler.HandlerOptions.md)<`Request`, [`FetchAPI`](../interfaces/use_fetch.FetchAPI.md), `Context`\> & `BodyOptions`
 
 Handler options when using the fetch adapter.
+
+`maxBodySize` sets the maximum declared `Content-Length` in bytes. The default is 1 MiB (1048576 bytes). Larger declared lengths receive a 413 Payload Too Large response.
 
 #### Type parameters
 
@@ -93,7 +95,7 @@ ___
 
 ### parseRequestParams
 
-▸ **parseRequestParams**(`req`, `api?`): `Promise`<[`RequestParams`](../interfaces/common.RequestParams.md) \| `Response`\>
+▸ **parseRequestParams**(`req`, `api?`, `options?`): `Promise`<[`RequestParams`](../interfaces/common.RequestParams.md) \| `Response`\>
 
 The GraphQL over HTTP spec compliant request parser for an incoming GraphQL request.
 
@@ -146,6 +148,7 @@ console.log('Listening to port 4000');
 | :------ | :------ |
 | `req` | `Request` |
 | `api` | `Partial`<[`FetchAPI`](../interfaces/use_fetch.FetchAPI.md)\> |
+| `options` | `{ maxBodySize?: number }` |
 
 #### Returns
 

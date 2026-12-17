@@ -530,15 +530,21 @@ export type Handler<RequestRaw = unknown, RequestContext = unknown> = (
  *   }
  *
  *   try {
+ *     const chunks = [];
+ *     let size = 0;
+ *     for await (const chunk of req.iterator({ destroyOnReturn: false })) {
+ *       size += chunk.byteLength;
+ *       if (size > 1024 * 1024) {
+ *         req.resume();
+ *         return res.writeHead(413).end();
+ *       }
+ *       chunks.push(chunk);
+ *     }
  *     const [body, init] = await handler({
  *       url: req.url,
  *       method: req.method,
  *       headers: req.headers,
- *       body: () => new Promise((resolve) => {
- *         let body = '';
- *         req.on('data', (chunk) => (body += chunk));
- *         req.on('end', () => resolve(body));
- *       }),
+ *       body: Buffer.concat(chunks).toString(),
  *       raw: req,
  *     });
  *     res.writeHead(init.status, init.statusText, init.headers).end(body);

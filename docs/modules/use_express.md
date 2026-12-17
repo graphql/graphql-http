@@ -21,9 +21,11 @@
 
 ### HandlerOptions
 
-Ƭ **HandlerOptions**<`Context`\>: [`HandlerOptions`](../interfaces/handler.HandlerOptions.md)<`Request`, [`RequestContext`](../interfaces/use_express.RequestContext.md), `Context`\>
+Ƭ **HandlerOptions**<`Context`\>: [`HandlerOptions`](../interfaces/handler.HandlerOptions.md)<`Request`, [`RequestContext`](../interfaces/use_express.RequestContext.md), `Context`\> & `BodyOptions`
 
 Handler options when using the express adapter.
+
+`maxBodySize` sets the maximum request body size in bytes. The default is 1 MiB (1048576 bytes). Larger bodies receive a 413 Payload Too Large response.
 
 #### Type parameters
 
@@ -72,7 +74,7 @@ ___
 
 ### parseRequestParams
 
-▸ **parseRequestParams**(`req`, `res`): `Promise`<[`RequestParams`](../interfaces/common.RequestParams.md) \| ``null``\>
+▸ **parseRequestParams**(`req`, `res`, `options?`): `Promise`<[`RequestParams`](../interfaces/common.RequestParams.md) \| ``null``\>
 
 The GraphQL over HTTP spec compliant request parser for an incoming GraphQL request.
 
@@ -116,6 +118,7 @@ console.log('Listening to port 4000');
 | :------ | :------ |
 | `req` | `Request`<`ParamsDictionary`, `any`, `any`, `ParsedQs`, `Record`<`string`, `any`\>\> |
 | `res` | `Response`<`any`, `Record`<`string`, `any`\>\> |
+| `options` | `{ maxBodySize?: number }` |
 
 #### Returns
 
