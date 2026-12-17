@@ -421,6 +421,64 @@ it('should use the default if nothing is returned from the custom request params
   `);
 });
 
+it.each([
+  'application/json;q=0',
+  'application/xml, application/graphql-response+json;q=0',
+  '*/*;q=0',
+  'application/*;q=0, */*;q=1',
+])('should respond with 406 for Accept: %s', async (accept) => {
+  const { request } = createTHandler();
+  const [, init] = await request(
+    'GET',
+    { query: '{ __typename }' },
+    { accept },
+  );
+
+  expect(init.status).toBe(406);
+});
+
+it.each([
+  [
+    'application/json;q=0, application/graphql-response+json;q=1',
+    'application/graphql-response+json',
+  ],
+  [
+    'application/graphql-response+json; q=0.1, application/json',
+    'application/json',
+  ],
+  [
+    'application/json;q=0.9, application/graphql-response+json;q=0.2',
+    'application/json',
+  ],
+  [
+    'application/json;q=0.5, application/graphql-response+json;q=0.5',
+    'application/json',
+  ],
+  [
+    'application/graphql-response+json;q=0.5, application/json;q=0.5',
+    'application/graphql-response+json',
+  ],
+  [
+    '*/*;q=0.2, application/graphql-response+json;q=0.8',
+    'application/graphql-response+json',
+  ],
+  [
+    'application/graphql-response+json;q=0.2, application/*;q=0.8',
+    'application/json',
+  ],
+  ['*/*;q=0.5, application/json;q=0.5', 'application/json'],
+  ['application/json;q=0, */*;q=1', 'application/graphql-response+json'],
+])('should negotiate Accept: %s as %s', async (accept, mediaType) => {
+  const { request } = createTHandler();
+  const [, init] = await request(
+    'GET',
+    { query: '{ __typename }' },
+    { accept },
+  );
+
+  expect(init.headers?.['content-type']).toBe(`${mediaType}; charset=utf-8`);
+});
+
 it('should accept both utf-8 and utf8 charsets ', async () => {
   const { request } = createTHandler();
 
