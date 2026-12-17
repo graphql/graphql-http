@@ -583,36 +583,53 @@ export function createHandler<
   } = options;
 
   return async function handler(req) {
-    let acceptedMediaType: AcceptableMediaType | null = null;
+    const ranges = new Map<string, { quality: number; index: number }>();
     const accepts = (getHeader(req, 'accept') || '*/*')
       .replace(/\s/g, '')
       .toLowerCase()
       .split(',');
-    for (const accept of accepts) {
-      // accept-charset became obsolete, shouldnt be used (https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Accept-Charset)
-      // TODO: handle the weight parameter "q"
+    for (const [index, accept] of accepts.entries()) {
       const [mediaType, ...params] = accept.split(';');
+      // handle the weight parameter "q" on the most specific range, even when zero
+      const q = params.find((param) => param.startsWith('q='));
+      const quality = q ? Number(q.slice(2)) : 1;
+      if (!Number.isFinite(quality) || quality < 0 || quality > 1) continue;
+
+      // accept-charset became obsolete, shouldnt be used (https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Accept-Charset)
       const charset =
         params?.find((param) => param.includes('charset=')) || 'charset=utf-8'; // utf-8 is assumed when not specified;
 
       if (
-        mediaType === 'application/graphql-response+json' &&
-        charset === 'charset=utf-8'
-      ) {
-        acceptedMediaType = 'application/graphql-response+json';
-        break;
-      }
-
-      // application/json should be the default until watershed
-      if (
-        (mediaType === 'application/json' ||
+        (mediaType === 'application/graphql-response+json' &&
+          charset === 'charset=utf-8') ||
+        ((mediaType === 'application/json' ||
           mediaType === 'application/*' ||
           mediaType === '*/*') &&
-        (charset === 'charset=utf-8' || charset === 'charset=utf8')
+          (charset === 'charset=utf-8' || charset === 'charset=utf8'))
       ) {
-        acceptedMediaType = 'application/json';
-        break;
+        const previous = ranges.get(mediaType);
+        if (!previous || quality > previous.quality) {
+          ranges.set(mediaType, { quality, index });
+        }
       }
+    }
+
+    const wildcard = ranges.get('application/*') ?? ranges.get('*/*');
+    const json = ranges.get('application/json') ?? wildcard;
+    const graphql = ranges.get('application/graphql-response+json') ?? wildcard;
+    let acceptedMediaType: AcceptableMediaType | null = null;
+    // application/json should be the default until watershed
+    if (
+      graphql?.quality &&
+      (!json ||
+        graphql.quality > json.quality ||
+        (graphql.quality === json.quality &&
+          graphql !== wildcard &&
+          graphql.index < json.index))
+    ) {
+      acceptedMediaType = 'application/graphql-response+json';
+    } else if (json?.quality) {
+      acceptedMediaType = 'application/json';
     }
     if (!acceptedMediaType) {
       return [
