@@ -19,7 +19,7 @@ let schema = try GraphQLSchema(
 let server = Pioneer<Void, Void>(schema: schema, resolver: ())
 
 
-try server.standaloneServer(
-    port: ProcessInfo.processInfo.environment["PORT"]?.intValue ?? 4000,
+try await server.standaloneServer(
+    port: ProcessInfo.processInfo.environment["PORT"].flatMap(Int.init) ?? 4000,
     host: "0.0.0.0"
 )
