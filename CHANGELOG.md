@@ -1,5 +1,13 @@
 # Changelog
 
+
+## 1.23.2
+<sub>2026-12-17</sub>
+
+- [#167](https://github.com/graphql/graphql-http/pull/167)  *(patch)* Thanks [@enisdenjo](https://github.com/enisdenjo)!
+  Deliver GraphQL error responses regardless of HTTP status in the client ([#164](https://github.com/graphql/graphql-http/pull/164))
+- [#167](https://github.com/graphql/graphql-http/pull/167)  *(patch)* Thanks [@enisdenjo](https://github.com/enisdenjo)! - Limit request body size in all `use` handlers ([#165](https://github.com/graphql/graphql-http/pull/165))
+
 ## [1.23.1](https://github.com/graphql/graphql-http/compare/v1.23.0...v1.23.1) (2026-09-28)
 
 
