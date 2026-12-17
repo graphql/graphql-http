@@ -16,6 +16,7 @@ const config = {
     'isomorphically',
     'graphi',
     'ruru',
+    'concat',
   ],
 };
 module.exports = config;
