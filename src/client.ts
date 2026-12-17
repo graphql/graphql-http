@@ -248,10 +248,17 @@ export function createClient(options: ClientOptions): Client {
             } catch (err) {
               throw new NetworkError(err);
             }
-            if (!res.ok) throw new NetworkError(res);
+            const contentType = res.headers.get('content-type');
+            // Only this media type identifies a GraphQL result regardless of status.
+            if (
+              !res.ok &&
+              contentType?.split(';', 1)[0].trim() !==
+                'application/graphql-response+json'
+            ) {
+              throw new NetworkError(res);
+            }
             if (!res.body) throw new Error('Missing response body');
 
-            const contentType = res.headers.get('content-type');
             if (!contentType) throw new Error('Missing response content-type');
             if (
               !contentType.includes('application/graphql-response+json') &&

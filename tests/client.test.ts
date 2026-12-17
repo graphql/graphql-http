@@ -1,4 +1,4 @@
-import { it, expect } from 'vitest';
+import { vi, it, expect } from 'vitest';
 import { createTHandler } from './thandler';
 import { RequestHeaders } from '../src/handler';
 import { createClient, NetworkError } from '../src/client';
@@ -82,12 +82,51 @@ it('should execute mutation, next the result and then complete', async () => {
   expect(result).toEqual({ data: { dontChange: 'didntChange' } });
 });
 
-it('should report invalid request', async () => {
+it('should deliver syntax errors from the handler without retrying', async () => {
   const { fetch } = createTHandler();
+  const shouldRetry = vi.fn(async () => false);
 
   const client = createClient({
     url: 'http://localhost',
     fetchFn: fetch,
+    shouldRetry,
+  });
+
+  const [request] = texecute(client, { query: 'query {' });
+
+  await expect(request).resolves.toMatchObject({
+    errors: [{ message: expect.stringContaining('Syntax Error') }],
+  });
+  expect(shouldRetry).not.toHaveBeenCalled();
+});
+
+it.each([422, 500])(
+  'should deliver a GraphQL response with status %i',
+  async (status) => {
+    const result = { errors: [{ message: 'Query failed' }] };
+    const client = createClient({
+      url: 'http://localhost',
+      fetchFn: async () =>
+        new Response(JSON.stringify(result), {
+          status,
+          headers: { 'content-type': 'application/graphql-response+json' },
+        }),
+    });
+
+    const [request] = texecute(client, { query: '{ helo }' });
+
+    await expect(request).resolves.toEqual(result);
+  },
+);
+
+it('should report a network error for a 400 with application/json', async () => {
+  const client = createClient({
+    url: 'http://localhost',
+    fetchFn: async () =>
+      new Response('{}', {
+        status: 400,
+        headers: { 'content-type': 'application/json' },
+      }),
   });
 
   const [request] = texecute(client, { query: 'query {' });
