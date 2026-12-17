@@ -4204,6 +4204,12 @@ The server <i>SHOULD</i> support these, but is not required.
     "errors": [
       {
         "message": "Variable \"$id\" is never used in operation \"CoerceFailure\".",
+        "locations": [
+          {
+            "line": 1,
+            "column": 21
+          }
+        ],
         "extensions": {
           "line": 41,
           "file": "/app/vendor/webonyx/graphql-php/src/Validator/Rules/NoUnusedVariables.php"

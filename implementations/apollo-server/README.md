@@ -3,8 +3,8 @@
 <h1>GraphQL over HTTP audit report</h1>
 
 <ul>
-<li><b>60</b> audits in total</li>
-<li><span style="font-family: monospace">✅</span> <b>54</b> pass</li>
+<li><b>61</b> audits in total</li>
+<li><span style="font-family: monospace">✅</span> <b>55</b> pass</li>
 <li><span style="font-family: monospace">💡</span> <b>3</b> notices (suggestions)</li>
 <li><span style="font-family: monospace">❗️</span> <b>3</b> warnings (optional)</li>
 </ul>
@@ -20,7 +20,7 @@
 <li><code>78D5</code> MUST assume utf-8 in request if encoding is unspecified</li>
 <li><code>2C94</code> MUST accept POST requests</li>
 <li><code>9C48</code> MAY NOT allow executing mutations on GET requests</li>
-<li><code>9ABE</code> MAY respond with 4xx status code if content-type is not supplied on POST requests</li>
+<li><code>9ABE</code> SHOULD respond with 4xx status code if content-type is not supplied on POST requests</li>
 <li><code>03D4</code> MUST accept application/json POST requests</li>
 <li><code>A5BF</code> MAY use 400 status code when request body is missing on POST</li>
 <li><code>423L</code> MAY use 400 status code on missing {query} parameter</li>
@@ -54,8 +54,9 @@
 <li><code>58B3</code> MAY use 400 status code on array {extensions} parameter</li>
 <li><code>428F</code> SHOULD allow map {extensions} parameter when accepting application/graphql-response+json</li>
 <li><code>1B7A</code> MUST allow map {extensions} parameter when accepting application/json</li>
-<li><code>B6DC</code> MAY use 4xx or 5xx status codes on JSON parsing failure</li>
-<li><code>BCF8</code> MAY use 400 status code on JSON parsing failure</li>
+<li><code>B6DC</code> MAY use 2xx, 4xx, or 5xx status codes on JSON parsing failure when accepting application/json</li>
+<li><code>BCF8</code> SHOULD use 400 status code on JSON parsing failure when accepting application/json</li>
+<li><code>B7N8</code> SHOULD use 400 status code on JSON parsing failure when accepting application/graphql-response+json</li>
 <li><code>8764</code> MAY use 4xx or 5xx status codes if parameters are invalid</li>
 <li><code>3E3A</code> MAY use 400 status code if parameters are invalid</li>
 <li><code>865D</code> SHOULD use 4xx or 5xx status codes on document parsing failure when accepting application/graphql-response+json</li>
@@ -79,10 +80,10 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
   "headers": {
     "x-powered-by": "Express",
     "keep-alive": "timeout=5",
-    "etag": "W/\"5b5-Kk1S3FEKgu+/9bGQEzPmjXrSv1k\"",
+    "etag": "W/\"5d9-l8y3u+J/1xrcl+MC0Tzg88hwToI\"",
     "date": "<timestamp>",
     "content-type": "application/json; charset=utf-8",
-    "content-length": "1461",
+    "content-length": "1497",
     "connection": "keep-alive",
     "access-control-allow-origin": "*"
   },
@@ -94,11 +95,10 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
           "stacktrace": [
             "BadRequestError: This operation has been blocked as a potential Cross-Site Request Forgery (CSRF). Please either specify a 'content-type' header (with a type that is not one of application/x-www-form-urlencoded, multipart/form-data, text/plain) or provide a non-empty value for one of the following headers: x-apollo-operation-name, apollo-require-preflight",
             "",
-            "    at new GraphQLErrorWithCode (file:///home/runner/work/graphql-http/graphql-http/node_modules/@apollo/server/dist/esm/internalErrorClasses.js:7:9)",
-            "    at new BadRequestError (file:///home/runner/work/graphql-http/graphql-http/node_modules/@apollo/server/dist/esm/internalErrorClasses.js:75:9)",
-            "    at preventCsrf (file:///home/runner/work/graphql-http/graphql-http/node_modules/@apollo/server/dist/esm/preventCsrf.js:29:11)",
-            "    at ApolloServer.executeHTTPGraphQLRequest (file:///home/runner/work/graphql-http/graphql-http/node_modules/@apollo/server/dist/esm/ApolloServer.js:497:17)",
-            "    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
+            "    at new GraphQLErrorWithCode (file:///home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/@apollo/server/dist/esm/internalErrorClasses.js:7:9)",
+            "    at new BadRequestError (file:///home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/@apollo/server/dist/esm/internalErrorClasses.js:75:9)",
+            "    at preventCsrf (file:///home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/@apollo/server/dist/esm/preventCsrf.js:29:11)",
+            "    at ApolloServer.executeHTTPGraphQLRequest (file:///home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/@apollo/server/dist/esm/ApolloServer.js:497:17)"
           ],
           "code": "BAD_REQUEST"
         }
@@ -118,10 +118,10 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
   "headers": {
     "x-powered-by": "Express",
     "keep-alive": "timeout=5",
-    "etag": "W/\"5b5-Kk1S3FEKgu+/9bGQEzPmjXrSv1k\"",
+    "etag": "W/\"5d9-l8y3u+J/1xrcl+MC0Tzg88hwToI\"",
     "date": "<timestamp>",
     "content-type": "application/graphql-response+json; charset=utf-8",
-    "content-length": "1461",
+    "content-length": "1497",
     "connection": "keep-alive",
     "access-control-allow-origin": "*"
   },
@@ -133,11 +133,10 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
           "stacktrace": [
             "BadRequestError: This operation has been blocked as a potential Cross-Site Request Forgery (CSRF). Please either specify a 'content-type' header (with a type that is not one of application/x-www-form-urlencoded, multipart/form-data, text/plain) or provide a non-empty value for one of the following headers: x-apollo-operation-name, apollo-require-preflight",
             "",
-            "    at new GraphQLErrorWithCode (file:///home/runner/work/graphql-http/graphql-http/node_modules/@apollo/server/dist/esm/internalErrorClasses.js:7:9)",
-            "    at new BadRequestError (file:///home/runner/work/graphql-http/graphql-http/node_modules/@apollo/server/dist/esm/internalErrorClasses.js:75:9)",
-            "    at preventCsrf (file:///home/runner/work/graphql-http/graphql-http/node_modules/@apollo/server/dist/esm/preventCsrf.js:29:11)",
-            "    at ApolloServer.executeHTTPGraphQLRequest (file:///home/runner/work/graphql-http/graphql-http/node_modules/@apollo/server/dist/esm/ApolloServer.js:497:17)",
-            "    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
+            "    at new GraphQLErrorWithCode (file:///home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/@apollo/server/dist/esm/internalErrorClasses.js:7:9)",
+            "    at new BadRequestError (file:///home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/@apollo/server/dist/esm/internalErrorClasses.js:75:9)",
+            "    at preventCsrf (file:///home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/@apollo/server/dist/esm/preventCsrf.js:29:11)",
+            "    at ApolloServer.executeHTTPGraphQLRequest (file:///home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/@apollo/server/dist/esm/ApolloServer.js:497:17)"
           ],
           "code": "BAD_REQUEST"
         }
@@ -157,10 +156,10 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
   "headers": {
     "x-powered-by": "Express",
     "keep-alive": "timeout=5",
-    "etag": "W/\"5b5-Kk1S3FEKgu+/9bGQEzPmjXrSv1k\"",
+    "etag": "W/\"5d9-l8y3u+J/1xrcl+MC0Tzg88hwToI\"",
     "date": "<timestamp>",
     "content-type": "application/json; charset=utf-8",
-    "content-length": "1461",
+    "content-length": "1497",
     "connection": "keep-alive",
     "access-control-allow-origin": "*"
   },
@@ -172,11 +171,10 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
           "stacktrace": [
             "BadRequestError: This operation has been blocked as a potential Cross-Site Request Forgery (CSRF). Please either specify a 'content-type' header (with a type that is not one of application/x-www-form-urlencoded, multipart/form-data, text/plain) or provide a non-empty value for one of the following headers: x-apollo-operation-name, apollo-require-preflight",
             "",
-            "    at new GraphQLErrorWithCode (file:///home/runner/work/graphql-http/graphql-http/node_modules/@apollo/server/dist/esm/internalErrorClasses.js:7:9)",
-            "    at new BadRequestError (file:///home/runner/work/graphql-http/graphql-http/node_modules/@apollo/server/dist/esm/internalErrorClasses.js:75:9)",
-            "    at preventCsrf (file:///home/runner/work/graphql-http/graphql-http/node_modules/@apollo/server/dist/esm/preventCsrf.js:29:11)",
-            "    at ApolloServer.executeHTTPGraphQLRequest (file:///home/runner/work/graphql-http/graphql-http/node_modules/@apollo/server/dist/esm/ApolloServer.js:497:17)",
-            "    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)"
+            "    at new GraphQLErrorWithCode (file:///home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/@apollo/server/dist/esm/internalErrorClasses.js:7:9)",
+            "    at new BadRequestError (file:///home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/@apollo/server/dist/esm/internalErrorClasses.js:75:9)",
+            "    at preventCsrf (file:///home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/@apollo/server/dist/esm/preventCsrf.js:29:11)",
+            "    at ApolloServer.executeHTTPGraphQLRequest (file:///home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/@apollo/server/dist/esm/ApolloServer.js:497:17)"
           ],
           "code": "BAD_REQUEST"
         }
@@ -201,10 +199,10 @@ The server <i>SHOULD</i> support these, but is not required.
   "headers": {
     "x-powered-by": "Express",
     "keep-alive": "timeout=5",
-    "etag": "W/\"59f-wZcL/SqdL2p72c+22U9112bt9Sk\"",
+    "etag": "W/\"6cb-wRusuhtmBwoIssO5bjR15l18wn8\"",
     "date": "<timestamp>",
     "content-type": "application/json; charset=utf-8",
-    "content-length": "1439",
+    "content-length": "1739",
     "connection": "keep-alive",
     "cache-control": "no-store",
     "access-control-allow-origin": "*"
@@ -222,16 +220,16 @@ The server <i>SHOULD</i> support these, but is not required.
         "extensions": {
           "stacktrace": [
             "GraphQLError: Syntax Error: Expected Name, found <EOF>.",
-            "    at syntaxError (/home/runner/work/graphql-http/graphql-http/node_modules/graphql/error/syntaxError.js:15:10)",
-            "    at Parser.expectToken (/home/runner/work/graphql-http/graphql-http/node_modules/graphql/language/parser.js:1397:40)",
-            "    at Parser.parseName (/home/runner/work/graphql-http/graphql-http/node_modules/graphql/language/parser.js:108:24)",
-            "    at Parser.parseField (/home/runner/work/graphql-http/graphql-http/node_modules/graphql/language/parser.js:347:30)",
-            "    at Parser.parseSelection (/home/runner/work/graphql-http/graphql-http/node_modules/graphql/language/parser.js:337:14)",
-            "    at Parser.many (/home/runner/work/graphql-http/graphql-http/node_modules/graphql/language/parser.js:1511:26)",
-            "    at Parser.parseSelectionSet (/home/runner/work/graphql-http/graphql-http/node_modules/graphql/language/parser.js:320:24)",
-            "    at Parser.parseOperationDefinition (/home/runner/work/graphql-http/graphql-http/node_modules/graphql/language/parser.js:231:28)",
-            "    at Parser.parseDefinition (/home/runner/work/graphql-http/graphql-http/node_modules/graphql/language/parser.js:155:19)",
-            "    at Parser.many (/home/runner/work/graphql-http/graphql-http/node_modules/graphql/language/parser.js:1511:26)"
+            "    at syntaxError (/home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/graphql/error/syntaxError.js:15:10)",
+            "    at Parser.expectToken (/home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/graphql/language/parser.js:1397:40)",
+            "    at Parser.parseName (/home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/graphql/language/parser.js:108:24)",
+            "    at Parser.parseField (/home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/graphql/language/parser.js:347:30)",
+            "    at Parser.parseSelection (/home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/graphql/language/parser.js:337:14)",
+            "    at Parser.many (/home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/graphql/language/parser.js:1511:26)",
+            "    at Parser.parseSelectionSet (/home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/graphql/language/parser.js:320:24)",
+            "    at Parser.parseOperationDefinition (/home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/graphql/language/parser.js:231:28)",
+            "    at Parser.parseDefinition (/home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/graphql/language/parser.js:155:19)",
+            "    at Parser.many (/home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/graphql/language/parser.js:1511:26)"
           ],
           "code": "GRAPHQL_PARSE_FAILED"
         }
@@ -251,10 +249,10 @@ The server <i>SHOULD</i> support these, but is not required.
   "headers": {
     "x-powered-by": "Express",
     "keep-alive": "timeout=5",
-    "etag": "W/\"5ae-cH8StyqXwjsvF8Ml3ZMaXdrpW14\"",
+    "etag": "W/\"6da-8XXGscELJkR6yCBF72Oms6H6GeM\"",
     "date": "<timestamp>",
     "content-type": "application/json; charset=utf-8",
-    "content-length": "1454",
+    "content-length": "1754",
     "connection": "keep-alive",
     "cache-control": "no-store",
     "access-control-allow-origin": "*"
@@ -272,16 +270,16 @@ The server <i>SHOULD</i> support these, but is not required.
         "extensions": {
           "stacktrace": [
             "GraphQLError: Syntax Error: Invalid number, expected digit but got: \"f\".",
-            "    at syntaxError (/home/runner/work/graphql-http/graphql-http/node_modules/graphql/error/syntaxError.js:15:10)",
-            "    at readNumber (/home/runner/work/graphql-http/graphql-http/node_modules/graphql/language/lexer.js:550:40)",
-            "    at readNextToken (/home/runner/work/graphql-http/graphql-http/node_modules/graphql/language/lexer.js:413:14)",
-            "    at Lexer.lookahead (/home/runner/work/graphql-http/graphql-http/node_modules/graphql/language/lexer.js:84:29)",
-            "    at Lexer.advance (/home/runner/work/graphql-http/graphql-http/node_modules/graphql/language/lexer.js:67:38)",
-            "    at Parser.advanceLexer (/home/runner/work/graphql-http/graphql-http/node_modules/graphql/language/parser.js:1536:31)",
-            "    at Parser.expectToken (/home/runner/work/graphql-http/graphql-http/node_modules/graphql/language/parser.js:1393:12)",
-            "    at Parser.many (/home/runner/work/graphql-http/graphql-http/node_modules/graphql/language/parser.js:1507:10)",
-            "    at Parser.parseSelectionSet (/home/runner/work/graphql-http/graphql-http/node_modules/graphql/language/parser.js:320:24)",
-            "    at Parser.parseOperationDefinition (/home/runner/work/graphql-http/graphql-http/node_modules/graphql/language/parser.js:231:28)"
+            "    at syntaxError (/home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/graphql/error/syntaxError.js:15:10)",
+            "    at readNumber (/home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/graphql/language/lexer.js:550:40)",
+            "    at readNextToken (/home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/graphql/language/lexer.js:413:14)",
+            "    at Lexer.lookahead (/home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/graphql/language/lexer.js:84:29)",
+            "    at Lexer.advance (/home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/graphql/language/lexer.js:67:38)",
+            "    at Parser.advanceLexer (/home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/graphql/language/parser.js:1536:31)",
+            "    at Parser.expectToken (/home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/graphql/language/parser.js:1393:12)",
+            "    at Parser.many (/home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/graphql/language/parser.js:1507:10)",
+            "    at Parser.parseSelectionSet (/home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/graphql/language/parser.js:320:24)",
+            "    at Parser.parseOperationDefinition (/home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/graphql/language/parser.js:231:28)"
           ],
           "code": "GRAPHQL_PARSE_FAILED"
         }
@@ -301,10 +299,10 @@ The server <i>SHOULD</i> support these, but is not required.
   "headers": {
     "x-powered-by": "Express",
     "keep-alive": "timeout=5",
-    "etag": "W/\"bb6-RYqD6OT7vEB5+Qz3CsAplDQcI6k\"",
+    "etag": "W/\"dd4-3k7D1HD9dSxMNv9LkESgNSIW1C4\"",
     "date": "<timestamp>",
     "content-type": "application/json; charset=utf-8",
-    "content-length": "2998",
+    "content-length": "3540",
     "connection": "keep-alive",
     "cache-control": "no-store",
     "access-control-allow-origin": "*"
@@ -322,16 +320,16 @@ The server <i>SHOULD</i> support these, but is not required.
         "extensions": {
           "stacktrace": [
             "GraphQLError: Unknown type \"ID\".",
-            "    at Object.NamedType (/home/runner/work/graphql-http/graphql-http/node_modules/graphql/validation/rules/KnownTypeNamesRule.js:65:11)",
-            "    at Object.enter (/home/runner/work/graphql-http/graphql-http/node_modules/graphql/language/visitor.js:301:32)",
-            "    at Object.enter (/home/runner/work/graphql-http/graphql-http/node_modules/graphql/utilities/TypeInfo.js:391:27)",
-            "    at visit (/home/runner/work/graphql-http/graphql-http/node_modules/graphql/language/visitor.js:197:21)",
-            "    at validate (/home/runner/work/graphql-http/graphql-http/node_modules/graphql/validation/validate.js:91:24)",
-            "    at processGraphQLRequest (file:///home/runner/work/graphql-http/graphql-http/node_modules/@apollo/server/dist/esm/requestPipeline.js:97:34)",
-            "    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)",
-            "    at async internalExecuteOperation (file:///home/runner/work/graphql-http/graphql-http/node_modules/@apollo/server/dist/esm/ApolloServer.js:604:16)",
-            "    at async runHttpQuery (file:///home/runner/work/graphql-http/graphql-http/node_modules/@apollo/server/dist/esm/runHttpQuery.js:129:29)",
-            "    at async runPotentiallyBatchedHttpQuery (file:///home/runner/work/graphql-http/graphql-http/node_modules/@apollo/server/dist/esm/httpBatching.js:34:16)"
+            "    at Object.NamedType (/home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/graphql/validation/rules/KnownTypeNamesRule.js:65:11)",
+            "    at Object.enter (/home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/graphql/language/visitor.js:301:32)",
+            "    at Object.enter (/home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/graphql/utilities/TypeInfo.js:391:27)",
+            "    at visit (/home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/graphql/language/visitor.js:197:21)",
+            "    at validate (/home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/graphql/validation/validate.js:91:24)",
+            "    at processGraphQLRequest (file:///home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/@apollo/server/dist/esm/requestPipeline.js:97:34)",
+            "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+            "    at async internalExecuteOperation (file:///home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/@apollo/server/dist/esm/ApolloServer.js:604:16)",
+            "    at async runHttpQuery (file:///home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/@apollo/server/dist/esm/runHttpQuery.js:129:29)",
+            "    at async runPotentiallyBatchedHttpQuery (file:///home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/@apollo/server/dist/esm/httpBatching.js:34:16)"
           ],
           "code": "GRAPHQL_VALIDATION_FAILED"
         }
@@ -347,16 +345,16 @@ The server <i>SHOULD</i> support these, but is not required.
         "extensions": {
           "stacktrace": [
             "GraphQLError: Variable \"$id\" is never used in operation \"CoerceFailure\".",
-            "    at Object.leave (/home/runner/work/graphql-http/graphql-http/node_modules/graphql/validation/rules/NoUnusedVariablesRule.js:39:15)",
-            "    at Object.leave (/home/runner/work/graphql-http/graphql-http/node_modules/graphql/language/visitor.js:324:32)",
-            "    at Object.leave (/home/runner/work/graphql-http/graphql-http/node_modules/graphql/utilities/TypeInfo.js:411:21)",
-            "    at visit (/home/runner/work/graphql-http/graphql-http/node_modules/graphql/language/visitor.js:197:21)",
-            "    at validate (/home/runner/work/graphql-http/graphql-http/node_modules/graphql/validation/validate.js:91:24)",
-            "    at processGraphQLRequest (file:///home/runner/work/graphql-http/graphql-http/node_modules/@apollo/server/dist/esm/requestPipeline.js:97:34)",
-            "    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)",
-            "    at async internalExecuteOperation (file:///home/runner/work/graphql-http/graphql-http/node_modules/@apollo/server/dist/esm/ApolloServer.js:604:16)",
-            "    at async runHttpQuery (file:///home/runner/work/graphql-http/graphql-http/node_modules/@apollo/server/dist/esm/runHttpQuery.js:129:29)",
-            "    at async runPotentiallyBatchedHttpQuery (file:///home/runner/work/graphql-http/graphql-http/node_modules/@apollo/server/dist/esm/httpBatching.js:34:16)"
+            "    at Object.leave (/home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/graphql/validation/rules/NoUnusedVariablesRule.js:39:15)",
+            "    at Object.leave (/home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/graphql/language/visitor.js:324:32)",
+            "    at Object.leave (/home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/graphql/utilities/TypeInfo.js:411:21)",
+            "    at visit (/home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/graphql/language/visitor.js:197:21)",
+            "    at validate (/home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/graphql/validation/validate.js:91:24)",
+            "    at processGraphQLRequest (file:///home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/@apollo/server/dist/esm/requestPipeline.js:97:34)",
+            "    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+            "    at async internalExecuteOperation (file:///home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/@apollo/server/dist/esm/ApolloServer.js:604:16)",
+            "    at async runHttpQuery (file:///home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/@apollo/server/dist/esm/runHttpQuery.js:129:29)",
+            "    at async runPotentiallyBatchedHttpQuery (file:///home/runner/work/graphql-http/graphql-http/implementations/apollo-server/node_modules/@apollo/server/dist/esm/httpBatching.js:34:16)"
           ],
           "code": "GRAPHQL_VALIDATION_FAILED"
         }
