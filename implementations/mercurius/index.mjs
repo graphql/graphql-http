@@ -16,14 +16,6 @@ const schema = new GraphQLSchema({
 
 const app = Fastify();
 
-app.register(mercurius, {
-  schema,
-  additionalRouteOptions: {
-    async preValidation({ body }) {
-      // mercurius only accepts objects for extensions, but null means omitted
-      if (body?.extensions === null) delete body.extensions;
-    },
-  },
-});
+app.register(mercurius, { schema });
 
 app.listen({ port: parseInt(process.env.PORT || '') });
