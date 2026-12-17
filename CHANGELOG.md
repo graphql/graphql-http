@@ -1,5 +1,16 @@
 # Changelog
 
+
+## 1.23.3
+<sub>2026-12-17</sub>
+
+- [#172](https://github.com/graphql/graphql-http/pull/172)  *(patch)* Thanks [@enisdenjo](https://github.com/enisdenjo)!
+  The client now prefers `application/graphql-response+json` over `application/json` by default and respects custom `Accept` headers.
+- [#173](https://github.com/graphql/graphql-http/pull/173)  *(patch)* Thanks [@enisdenjo](https://github.com/enisdenjo)! - Respect `Accept` header quality weights when selecting the response media type.
+- [#162](https://github.com/graphql/graphql-http/pull/162)  *(patch)* Thanks [@Beehtrix](https://github.com/Beehtrix)! - Fix the client to match response media types case-insensitively.
+- [#163](https://github.com/graphql/graphql-http/pull/163)  *(patch)* Thanks [@Beehtrix](https://github.com/Beehtrix)!
+  Handle unordered Content-Type parameters and quoted charsets in Content-Type and Accept, and preserve literal question marks in GET query strings.
+
 ## 1.23.2
 <sub>2026-12-17</sub>
 
