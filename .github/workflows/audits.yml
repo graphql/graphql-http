@@ -83,7 +83,8 @@ jobs:
       matrix:
         workspace:
           - hotchocolate
-          - lighthouse
+          # TODO: flaky report, keeps opening audit report prs
+          # - lighthouse
           - postgraphile
           # TODO: speed up build process
           # - pioneer
