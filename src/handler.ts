@@ -225,7 +225,9 @@ export async function parseRequestParams<
   }
 
   // media-type parameters are unordered and values may be quoted (RFC 9110 §8.3.1)
-  const [mediaType, ...contentTypeParams] = (getHeader(req, 'content-type') || '')
+  const [mediaType, ...contentTypeParams] = (
+    getHeader(req, 'content-type') || ''
+  )
     .replace(/\s/g, '')
     .toLowerCase()
     .split(';');
@@ -883,14 +885,7 @@ function makeResponse(
 function getCharsetParam(params: string[]): string {
   const raw =
     params.find((param) => param.startsWith('charset=')) || 'charset=utf-8';
-  const value = raw.slice('charset='.length);
-  if (
-    (value.startsWith('"') && value.endsWith('"')) ||
-    (value.startsWith("'") && value.endsWith("'"))
-  ) {
-    return `charset=${value.slice(1, -1)}`;
-  }
-  return raw;
+  return raw.replace(/^charset="([^"]*)"$/, 'charset=$1');
 }
 
 function getHeader(

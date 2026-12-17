@@ -583,6 +583,19 @@ it('should accept quoted charset in Accept', async () => {
   ]);
 });
 
+it('should reject unsupported charsets even after other parameters', async () => {
+  const { request } = createTHandler();
+  const body = { query: '{ hello }' };
+
+  for (const charset of ['"iso-8859-1"', "'utf-8'"]) {
+    const mediaType = `application/json; v=1; charset=${charset}`;
+    const [, post] = await request('POST', body, { 'content-type': mediaType });
+    expect(post.status).toBe(415);
+    const [, get] = await request('GET', body, { accept: mediaType });
+    expect(get.status).toBe(406);
+  }
+});
+
 it('should not truncate GET query strings at a second "?"', async () => {
   const echoSchema = new GraphQLSchema({
     query: new GraphQLObjectType({
