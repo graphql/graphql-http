@@ -4,7 +4,8 @@
 
 <ul>
 <li><b>61</b> audits in total</li>
-<li><span style="font-family: monospace">✅</span> <b>59</b> pass</li>
+<li><span style="font-family: monospace">✅</span> <b>58</b> pass</li>
+<li><span style="font-family: monospace">💡</span> <b>1</b> notices (suggestions)</li>
 <li><span style="font-family: monospace">❗️</span> <b>2</b> warnings (optional)</li>
 </ul>
 
@@ -43,7 +44,6 @@
 <li><code>4760</code> MAY use 400 status code on string {variables} parameter</li>
 <li><code>4761</code> MAY use 400 status code on number {variables} parameter</li>
 <li><code>4762</code> MAY use 400 status code on boolean {variables} parameter</li>
-<li><code>4763</code> MAY use 400 status code on array {variables} parameter</li>
 <li><code>2EA1</code> SHOULD allow map {variables} parameter when accepting application/graphql-response+json</li>
 <li><code>28B9</code> MUST allow map {variables} parameter when accepting application/json</li>
 <li><code>D6D5</code> MAY allow URL-encoded JSON string {variables} parameter in GETs when accepting application/graphql-response+json</li>
@@ -71,6 +71,33 @@
 <li><code>86EE</code> SHOULD use a status code of 400 on variable coercion failure when accepting application/graphql-response+json</li>
 </ol>
 
+<h2>Notices</h2>
+The server <i>MAY</i> support these, but are truly optional. These are suggestions following recommended conventions.
+<ol>
+<li><code>4763</code> MAY use 400 status code on array {variables} parameter
+<details>
+<summary>Response status code is not 400</summary>
+<pre><code class="lang-json">{
+  "statusText": "OK",
+  "status": 200,
+  "headers": {
+    "vary": "Accept",
+    "server": "Kestrel",
+    "date": "<timestamp>",
+    "content-type": "application/graphql-response+json; charset=utf-8",
+    "content-length": "31"
+  },
+  "body": {
+    "data": {
+      "__typename": "Query"
+    }
+  }
+}
+</code></pre>
+</details>
+</li>
+</ol>
+
 <h2>Warnings</h2>
 The server <i>SHOULD</i> support these, but is not required.
 <ol>
@@ -81,10 +108,11 @@ The server <i>SHOULD</i> support these, but is not required.
   "statusText": "OK",
   "status": 200,
   "headers": {
-    "transfer-encoding": "chunked",
+    "vary": "Accept",
     "server": "Kestrel",
     "date": "<timestamp>",
-    "content-type": "application/graphql-response+json; charset=utf-8"
+    "content-type": "application/graphql-response+json; charset=utf-8",
+    "content-length": "31"
   },
   "body": {
     "data": {
@@ -102,10 +130,11 @@ The server <i>SHOULD</i> support these, but is not required.
   "statusText": "OK",
   "status": 200,
   "headers": {
-    "transfer-encoding": "chunked",
+    "vary": "Accept",
     "server": "Kestrel",
     "date": "<timestamp>",
-    "content-type": "application/graphql-response+json; charset=utf-8"
+    "content-type": "application/graphql-response+json; charset=utf-8",
+    "content-length": "31"
   },
   "body": {
     "data": {
