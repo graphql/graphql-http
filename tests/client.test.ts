@@ -129,7 +129,9 @@ it.each([422, 500])(
       fetchFn: async () =>
         new Response(JSON.stringify(result), {
           status,
-          headers: { 'content-type': 'application/graphql-response+json' },
+          headers: {
+            'content-type': 'Application/GraphQL-Response+JSON; charset=utf-8',
+          },
         }),
     });
 
@@ -154,39 +156,21 @@ it('should report a network error for a 400 with application/json', async () => 
   await expect(request).rejects.toBeInstanceOf(NetworkError);
 });
 
-it('should accept case-insensitive response Content-Type media types', async () => {
-  // Headers.get() lowercases values in the Fetch API, so use a custom
-  // response whose get() returns the mixed-case type from the issue.
-  const body = JSON.stringify({ data: { hello: 'world' } });
-  const fetchFn = async () => {
-    const res = new Response(body, {
-      status: 200,
-      headers: { 'content-type': 'application/graphql-response+json' },
-    });
-    return new Proxy(res, {
-      get(target, prop, receiver) {
-        if (prop === 'headers') {
-          return {
-            get(name: string) {
-              if (name.toLowerCase() === 'content-type') {
-                return 'Application/GraphQL-Response+JSON';
-              }
-              return target.headers.get(name);
-            },
-          };
-        }
-        const value = Reflect.get(target, prop, receiver);
-        return typeof value === 'function' ? value.bind(target) : value;
-      },
-    });
-  };
-
+it.each([
+  'Application/GraphQL-Response+JSON',
+  'Application/JSON; charset=utf-8',
+])('should accept a response with content-type %s', async (contentType) => {
+  // headers.get() preserves the mixed-case value from the response.
+  const result = { data: { hello: 'world' } };
   const client = createClient({
     url: 'http://localhost',
-    fetchFn,
+    fetchFn: async () =>
+      new Response(JSON.stringify(result), {
+        headers: { 'content-type': contentType },
+      }),
   });
 
   const [request] = texecute(client, { query: '{ hello }' });
 
-  await expect(request).resolves.toEqual({ data: { hello: 'world' } });
+  await expect(request).resolves.toEqual(result);
 });

@@ -257,24 +257,22 @@ export function createClient(options: ClientOptions): Client {
               throw new NetworkError(err);
             }
             const contentType = res.headers.get('content-type');
+            // Media types are case-insensitive (RFC 9110 §8.3.1)
+            const normalized = contentType?.toLowerCase();
             // Only this media type identifies a GraphQL result regardless of status.
             if (
               !res.ok &&
-              contentType?.split(';', 1)[0].trim() !==
+              normalized?.split(';', 1)[0].trim() !==
                 'application/graphql-response+json'
             ) {
               throw new NetworkError(res);
             }
             if (!res.body) throw new Error('Missing response body');
 
-            if (!contentType) throw new Error('Missing response content-type');
-            // Media types are case-insensitive (RFC 9110 §8.3.1)
-            const normalizedContentType = contentType.toLowerCase();
+            if (!normalized) throw new Error('Missing response content-type');
             if (
-              !normalizedContentType.includes(
-                'application/graphql-response+json',
-              ) &&
-              !normalizedContentType.includes('application/json')
+              !normalized.includes('application/graphql-response+json') &&
+              !normalized.includes('application/json')
             ) {
               throw new Error(
                 `Unsupported response content-type ${contentType}`,
