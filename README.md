@@ -177,55 +177,6 @@ uWS
   });
 ```
 
-##### With [`Deno`](https://deno.land/)
-
-```ts
-import { serve } from 'https://deno.land/std@0.151.0/http/server.ts';
-import { createHandler } from 'https://esm.sh/graphql-http/lib/use/fetch';
-import { schema } from './previous-step';
-
-// Create the GraphQL over HTTP native fetch handler
-const handler = createHandler({ schema });
-
-// Start serving on `/graphql` using the handler
-await serve(
-  (req: Request) => {
-    const [path, _search] = req.url.split('?');
-    if (path.endsWith('/graphql')) {
-      return handler(req);
-    } else {
-      return new Response(null, { status: 404 });
-    }
-  },
-  {
-    port: 4000, // Listening to port 4000
-  },
-);
-```
-
-##### With [`Bun`](https://bun.sh/)
-
-```js
-import { createHandler } from 'graphql-http/lib/use/fetch'; // bun install graphql-http
-import { schema } from './previous-step';
-
-// Create the GraphQL over HTTP native fetch handler
-const handler = createHandler({ schema });
-
-// Start serving on `/graphql` using the handler
-export default {
-  port: 4000, // Listening to port 4000
-  fetch(req) {
-    const [path, _search] = req.url.split('?');
-    if (path.endsWith('/graphql')) {
-      return handler(req);
-    } else {
-      return new Response(null, { status: 404 });
-    }
-  },
-};
-```
-
 ##### With [`Netlify Functions`](https://docs.netlify.com/functions/overview/)
 
 ```js

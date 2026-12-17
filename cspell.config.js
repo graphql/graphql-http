@@ -3,7 +3,6 @@ const config = {
   ignorePaths: ['CHANGELOG.md', 'implementations/*/README.md'],
   words: [
     'fastify',
-    'deno',
     'postgraphile',
     'graphql',
     'pluggable',

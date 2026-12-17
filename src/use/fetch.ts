@@ -92,7 +92,7 @@ export type HandlerOptions<Context extends OperationContext = undefined> =
 
 /**
  * Create a GraphQL over HTTP spec compliant request handler for
- * a fetch environment like Deno, Bun, CloudFlare Workers, Lambdas, etc.
+ * a fetch environment like Bun, CloudFlare Workers, Lambdas, etc.
  *
  * You can use [@whatwg-node/server](https://github.com/ardatan/whatwg-node/tree/master/packages/server) to create a server adapter and
  * isomorphically use it in _any_ environment. See an example:
