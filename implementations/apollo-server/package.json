@@ -8,7 +8,7 @@
     "start": "node ."
   },
   "dependencies": {
-    "@apollo/server": "^4.9.5",
-    "graphql": "^16.8.1"
+    "@apollo/server": "^6.0.0",
+    "graphql": "^17.1.0"
   }
 }
