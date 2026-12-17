@@ -167,7 +167,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add $REPORT_PATHS
           git commit -m "docs(implementations): audit report"
-          git pull --rebase origin "$BRANCH" # the branch may change while audits run
+          # no rebase, if the branch moved this report is stale and the newer run will commit its own
           git push origin "HEAD:$BRANCH"
       - name: Create audit report pull request
         if: steps.report.outputs.changed == 'true' && env.BRANCH == 'main'
