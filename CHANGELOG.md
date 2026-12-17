@@ -1,3 +1,5 @@
+# Changelog
+
 ## [1.23.1](https://github.com/graphql/graphql-http/compare/v1.23.0...v1.23.1) (2026-09-28)
 
 
