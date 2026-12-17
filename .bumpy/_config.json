@@ -13,7 +13,8 @@
     }
   },
   "versionPr": {
-    "title": "Versioned release"
+    "title": "Versioned release",
+    "branch": "bumpy/version-packages"
   },
   "publish": {
     "packManager": "npm",
