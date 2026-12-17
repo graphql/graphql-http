@@ -4,6 +4,7 @@
   "access": "public",
   "changelog": "github",
   "publish": {
+    "packManager": "npm",
     "provenance": true
   }
 }
