@@ -224,22 +224,30 @@ export function createClient(options: ClientOptions): Client {
                 : options.url;
             if (control.signal.aborted) return;
 
-            const headers =
+            const customHeaders =
               typeof options.headers === 'function'
                 ? await options.headers()
-                : options.headers ?? {};
+                : options.headers;
             if (control.signal.aborted) return;
 
             let res;
             try {
+              const headers: Record<string, string> = {
+                ...customHeaders,
+                'content-type': 'application/json; charset=utf-8',
+              };
+              const hasAccept = Object.keys(headers).some(
+                (key) => key.toLowerCase() === 'accept',
+              );
+              if (!hasAccept) {
+                headers.accept =
+                  'application/graphql-response+json, application/json;q=0.9';
+              }
+
               res = await fetchFn(url, {
                 signal: control.signal,
                 method: 'POST',
-                headers: {
-                  ...headers,
-                  'content-type': 'application/json; charset=utf-8',
-                  accept: 'application/graphql-response+json, application/json',
-                },
+                headers,
                 credentials,
                 referrer,
                 referrerPolicy,

@@ -34,7 +34,7 @@ it('should use the provided headers', async () => {
     url: 'http://localhost',
     fetchFn: fetch,
     headers: async () => {
-      return { 'x-some': 'header' };
+      return { 'x-some': 'header', 'content-type': 'text/plain' };
     },
   });
 
@@ -48,7 +48,27 @@ it('should use the provided headers', async () => {
     'application/json; charset=utf-8',
   );
   expect(actualHeaders.get('accept')).toBe(
-    'application/graphql-response+json, application/json',
+    'application/graphql-response+json, application/json;q=0.9',
+  );
+});
+
+it.each([
+  { accept: 'application/json' },
+  () => ({ Accept: 'application/json' }),
+  async () => ({ ACCEPT: 'application/json' }),
+])('should allow overriding the accept header (%#)', async (headers) => {
+  const fetch = vi.fn(createTHandler().fetch);
+  const client = createClient({
+    url: 'http://localhost',
+    fetchFn: fetch,
+    headers,
+  });
+
+  const [request] = texecute(client, { query: '{ hello }' });
+  await request;
+
+  expect(new Headers(fetch.mock.calls[0][1]?.headers).get('accept')).toBe(
+    'application/json',
   );
 });
 
