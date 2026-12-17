@@ -7,18 +7,11 @@ export function readBody(
   maxBodySize = defaultMaxBodySize,
   parsedBody?: string | Record<string, unknown>,
 ) {
+  // body parsers enforce their own limits
+  if (parsedBody !== undefined) return parsedBody;
   if (Number(req.headers['content-length']) > maxBodySize) {
     req.resume();
     throw new PayloadTooLarge();
-  }
-  if (parsedBody !== undefined) {
-    if (
-      (typeof parsedBody === 'string' || Buffer.isBuffer(parsedBody)) &&
-      Buffer.byteLength(parsedBody) > maxBodySize
-    ) {
-      throw new PayloadTooLarge();
-    }
-    return parsedBody;
   }
 
   return new Promise<string>((resolve, reject) => {
