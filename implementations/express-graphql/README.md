@@ -428,7 +428,7 @@ The server <i>SHOULD</i> support these, but is not required.
   "headers": {
     "x-powered-by": "Express",
     "keep-alive": "timeout=5",
-    "etag": "W/\"c6-jKvd+KIdPY2/2i/wYj0ck5PZF20\"",
+    "etag": "W/\"c6-5a93vhtDTzpZCOx7DBq++X5RnSM\"",
     "date": "<timestamp>",
     "content-type": "application/json; charset=utf-8",
     "content-length": "198",
@@ -437,20 +437,20 @@ The server <i>SHOULD</i> support these, but is not required.
   "body": {
     "errors": [
       {
-        "message": "Unknown type \"ID\".",
-        "locations": [
-          {
-            "line": 1,
-            "column": 26
-          }
-        ]
-      },
-      {
         "message": "Variable \"$id\" is never used in operation \"CoerceFailure\".",
         "locations": [
           {
             "line": 1,
             "column": 21
+          }
+        ]
+      },
+      {
+        "message": "Unknown type \"ID\".",
+        "locations": [
+          {
+            "line": 1,
+            "column": 26
           }
         ]
       }
