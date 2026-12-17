@@ -16,6 +16,9 @@ const schema = new GraphQLSchema({
 
 const app = express();
 
-app.use('/graphql', graphqlHTTP({ schema }));
+app.use(
+  '/graphql',
+  graphqlHTTP({ schema, customFormatErrorFn: (error) => error.toJSON() }),
+);
 
 app.listen(process.env.PORT);

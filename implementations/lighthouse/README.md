@@ -3,9 +3,9 @@
 <h1>GraphQL over HTTP audit report</h1>
 
 <ul>
-<li><b>60</b> audits in total</li>
-<li><span style="font-family: monospace">✅</span> <b>33</b> pass</li>
-<li><span style="font-family: monospace">💡</span> <b>21</b> notices (suggestions)</li>
+<li><b>61</b> audits in total</li>
+<li><span style="font-family: monospace">✅</span> <b>35</b> pass</li>
+<li><span style="font-family: monospace">💡</span> <b>20</b> notices (suggestions)</li>
 <li><span style="font-family: monospace">❗️</span> <b>6</b> warnings (optional)</li>
 </ul>
 
@@ -19,6 +19,7 @@
 <li><code>78D5</code> MUST assume utf-8 in request if encoding is unspecified</li>
 <li><code>2C94</code> MUST accept POST requests</li>
 <li><code>5A70</code> MAY accept application/x-www-form-urlencoded formatted GET requests</li>
+<li><code>9ABE</code> SHOULD respond with 4xx status code if content-type is not supplied on POST requests</li>
 <li><code>03D4</code> MUST accept application/json POST requests</li>
 <li><code>A5BF</code> MAY use 400 status code when request body is missing on POST</li>
 <li><code>34A2</code> SHOULD allow string {query} parameter when accepting application/graphql-response+json</li>
@@ -37,8 +38,9 @@
 <li><code>6A70</code> MAY allow URL-encoded JSON string {variables} parameter in GETs when accepting application/json</li>
 <li><code>428F</code> SHOULD allow map {extensions} parameter when accepting application/graphql-response+json</li>
 <li><code>1B7A</code> MUST allow map {extensions} parameter when accepting application/json</li>
-<li><code>B6DC</code> MAY use 4xx or 5xx status codes on JSON parsing failure</li>
-<li><code>BCF8</code> MAY use 400 status code on JSON parsing failure</li>
+<li><code>B6DC</code> MAY use 2xx, 4xx, or 5xx status codes on JSON parsing failure when accepting application/json</li>
+<li><code>BCF8</code> SHOULD use 400 status code on JSON parsing failure when accepting application/json</li>
+<li><code>B7N8</code> SHOULD use 400 status code on JSON parsing failure when accepting application/graphql-response+json</li>
 <li><code>572B</code> SHOULD use 200 status code on document parsing failure when accepting application/json</li>
 <li><code>FDE2</code> SHOULD use 200 status code on document validation failure when accepting application/json</li>
 <li><code>7B9B</code> SHOULD use a status code of 200 on variable coercion failure when accepting application/json</li>
@@ -56,7 +58,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
   "statusText": "OK",
   "status": 200,
   "headers": {
-    "x-powered-by": "PHP/8.2.19",
+    "x-powered-by": "PHP/8.4.28",
     "host": "localhost:4000",
     "date": "<timestamp>",
     "content-type": "application/json",
@@ -74,320 +76,11 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
           }
         ],
         "extensions": {
-          "line": 369,
+          "line": 365,
           "file": "/app/vendor/webonyx/graphql-php/src/Executor/ReferenceExecutor.php"
         }
       }
     ]
-  }
-}
-</code></pre>
-</details>
-</li>
-<li><code>9ABE</code> MAY respond with 4xx status code if content-type is not supplied on POST requests
-<details>
-<summary>Response status is not between 400 and 499</summary>
-<pre><code class="lang-json">{
-  "statusText": "Internal Server Error",
-  "status": 500,
-  "headers": {
-    "x-powered-by": "PHP/8.2.19",
-    "host": "localhost:4000",
-    "date": "<timestamp>",
-    "content-type": "application/json",
-    "connection": "close",
-    "cache-control": "no-cache, private"
-  },
-  "body": {
-    "trace": [
-      {
-        "line": 56,
-        "function": "assert",
-        "file": "/app/vendor/laragraph/utils/src/RequestParser.php"
-      },
-      {
-        "type": "->",
-        "line": 37,
-        "function": "bodyParams",
-        "file": "/app/vendor/laragraph/utils/src/RequestParser.php",
-        "class": "Laragraph\\Utils\\RequestParser"
-      },
-      {
-        "type": "->",
-        "line": 29,
-        "function": "parseRequest",
-        "file": "/app/vendor/nuwave/lighthouse/src/Http/GraphQLController.php",
-        "class": "Laragraph\\Utils\\RequestParser"
-      },
-      {
-        "type": "->",
-        "line": 47,
-        "function": "__invoke",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php",
-        "class": "Nuwave\\Lighthouse\\Http\\GraphQLController"
-      },
-      {
-        "type": "->",
-        "line": 266,
-        "function": "dispatch",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
-        "class": "Illuminate\\Routing\\ControllerDispatcher"
-      },
-      {
-        "type": "->",
-        "line": 212,
-        "function": "runController",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
-        "class": "Illuminate\\Routing\\Route"
-      },
-      {
-        "type": "->",
-        "line": 808,
-        "function": "run",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
-        "class": "Illuminate\\Routing\\Route"
-      },
-      {
-        "type": "->",
-        "line": 170,
-        "function": "Illuminate\\Routing\\{closure}",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-        "class": "Illuminate\\Routing\\Router"
-      },
-      {
-        "type": "->",
-        "line": 22,
-        "function": "Illuminate\\Pipeline\\{closure}",
-        "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AttemptAuthentication.php",
-        "class": "Illuminate\\Pipeline\\Pipeline"
-      },
-      {
-        "type": "->",
-        "line": 209,
-        "function": "handle",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-        "class": "Nuwave\\Lighthouse\\Http\\Middleware\\AttemptAuthentication"
-      },
-      {
-        "type": "->",
-        "line": 24,
-        "function": "Illuminate\\Pipeline\\{closure}",
-        "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AcceptJson.php",
-        "class": "Illuminate\\Pipeline\\Pipeline"
-      },
-      {
-        "type": "->",
-        "line": 209,
-        "function": "handle",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-        "class": "Nuwave\\Lighthouse\\Http\\Middleware\\AcceptJson"
-      },
-      {
-        "type": "->",
-        "line": 127,
-        "function": "Illuminate\\Pipeline\\{closure}",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-        "class": "Illuminate\\Pipeline\\Pipeline"
-      },
-      {
-        "type": "->",
-        "line": 807,
-        "function": "then",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
-        "class": "Illuminate\\Pipeline\\Pipeline"
-      },
-      {
-        "type": "->",
-        "line": 786,
-        "function": "runRouteWithinStack",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
-        "class": "Illuminate\\Routing\\Router"
-      },
-      {
-        "type": "->",
-        "line": 750,
-        "function": "runRoute",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
-        "class": "Illuminate\\Routing\\Router"
-      },
-      {
-        "type": "->",
-        "line": 739,
-        "function": "dispatchToRoute",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
-        "class": "Illuminate\\Routing\\Router"
-      },
-      {
-        "type": "->",
-        "line": 201,
-        "function": "dispatch",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
-        "class": "Illuminate\\Routing\\Router"
-      },
-      {
-        "type": "->",
-        "line": 170,
-        "function": "Illuminate\\Foundation\\Http\\{closure}",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-        "class": "Illuminate\\Foundation\\Http\\Kernel"
-      },
-      {
-        "type": "->",
-        "line": 21,
-        "function": "Illuminate\\Pipeline\\{closure}",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-        "class": "Illuminate\\Pipeline\\Pipeline"
-      },
-      {
-        "type": "->",
-        "line": 31,
-        "function": "handle",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php",
-        "class": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest"
-      },
-      {
-        "type": "->",
-        "line": 209,
-        "function": "handle",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-        "class": "Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull"
-      },
-      {
-        "type": "->",
-        "line": 21,
-        "function": "Illuminate\\Pipeline\\{closure}",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-        "class": "Illuminate\\Pipeline\\Pipeline"
-      },
-      {
-        "type": "->",
-        "line": 51,
-        "function": "handle",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php",
-        "class": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest"
-      },
-      {
-        "type": "->",
-        "line": 209,
-        "function": "handle",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-        "class": "Illuminate\\Foundation\\Http\\Middleware\\TrimStrings"
-      },
-      {
-        "type": "->",
-        "line": 27,
-        "function": "Illuminate\\Pipeline\\{closure}",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php",
-        "class": "Illuminate\\Pipeline\\Pipeline"
-      },
-      {
-        "type": "->",
-        "line": 209,
-        "function": "handle",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-        "class": "Illuminate\\Http\\Middleware\\ValidatePostSize"
-      },
-      {
-        "type": "->",
-        "line": 110,
-        "function": "Illuminate\\Pipeline\\{closure}",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php",
-        "class": "Illuminate\\Pipeline\\Pipeline"
-      },
-      {
-        "type": "->",
-        "line": 209,
-        "function": "handle",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-        "class": "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance"
-      },
-      {
-        "type": "->",
-        "line": 49,
-        "function": "Illuminate\\Pipeline\\{closure}",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php",
-        "class": "Illuminate\\Pipeline\\Pipeline"
-      },
-      {
-        "type": "->",
-        "line": 209,
-        "function": "handle",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-        "class": "Illuminate\\Http\\Middleware\\HandleCors"
-      },
-      {
-        "type": "->",
-        "line": 58,
-        "function": "Illuminate\\Pipeline\\{closure}",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php",
-        "class": "Illuminate\\Pipeline\\Pipeline"
-      },
-      {
-        "type": "->",
-        "line": 209,
-        "function": "handle",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-        "class": "Illuminate\\Http\\Middleware\\TrustProxies"
-      },
-      {
-        "type": "->",
-        "line": 22,
-        "function": "Illuminate\\Pipeline\\{closure}",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php",
-        "class": "Illuminate\\Pipeline\\Pipeline"
-      },
-      {
-        "type": "->",
-        "line": 209,
-        "function": "handle",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-        "class": "Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks"
-      },
-      {
-        "type": "->",
-        "line": 127,
-        "function": "Illuminate\\Pipeline\\{closure}",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-        "class": "Illuminate\\Pipeline\\Pipeline"
-      },
-      {
-        "type": "->",
-        "line": 176,
-        "function": "then",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
-        "class": "Illuminate\\Pipeline\\Pipeline"
-      },
-      {
-        "type": "->",
-        "line": 145,
-        "function": "sendRequestThroughRouter",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
-        "class": "Illuminate\\Foundation\\Http\\Kernel"
-      },
-      {
-        "type": "->",
-        "line": 1220,
-        "function": "handle",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
-        "class": "Illuminate\\Foundation\\Http\\Kernel"
-      },
-      {
-        "type": "->",
-        "line": 17,
-        "function": "handleRequest",
-        "file": "/app/public/index.php",
-        "class": "Illuminate\\Foundation\\Application"
-      },
-      {
-        "line": 23,
-        "function": "require_once",
-        "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php"
-      }
-    ],
-    "message": "Never null, since Symfony defaults to application/x-www-form-urlencoded.",
-    "line": 56,
-    "file": "/app/vendor/laragraph/utils/src/RequestParser.php",
-    "exception": "AssertionError"
   }
 }
 </code></pre>
@@ -400,7 +93,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
   "statusText": "OK",
   "status": 200,
   "headers": {
-    "x-powered-by": "PHP/8.2.19",
+    "x-powered-by": "PHP/8.4.28",
     "host": "localhost:4000",
     "date": "<timestamp>",
     "content-type": "application/json",
@@ -414,22 +107,22 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
         "extensions": {
           "trace": [
             {
-              "line": 193,
+              "line": 235,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "GraphQL\\Server\\Helper::validateOperationParams(instance of GraphQL\\Server\\OperationParams)"
             },
             {
-              "line": 173,
+              "line": 215,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "Nuwave\\Lighthouse\\GraphQL::executeOperation(instance of GraphQL\\Server\\OperationParams, instance of Nuwave\\Lighthouse\\Execution\\HttpGraphQLContext)"
             },
             {
-              "line": 107,
+              "line": 109,
               "file": "/app/vendor/nuwave/lighthouse/src/Support/Utils.php",
-              "call": "Nuwave\\Lighthouse\\GraphQL::Nuwave\\Lighthouse\\{closure}(instance of GraphQL\\Server\\OperationParams)"
+              "call": "Nuwave\\Lighthouse\\GraphQL::{closure:Nuwave\\Lighthouse\\GraphQL::executeOperationOrOperations():215}(instance of GraphQL\\Server\\OperationParams)"
             },
             {
-              "line": 169,
+              "line": 213,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "Nuwave\\Lighthouse\\Support\\Utils::mapEach(instance of Closure, instance of GraphQL\\Server\\OperationParams)"
             },
@@ -439,187 +132,197 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
               "call": "Nuwave\\Lighthouse\\GraphQL::executeOperationOrOperations(instance of GraphQL\\Server\\OperationParams, instance of Nuwave\\Lighthouse\\Execution\\HttpGraphQLContext)"
             },
             {
-              "line": 47,
+              "line": 43,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php",
               "call": "Nuwave\\Lighthouse\\Http\\GraphQLController::__invoke(instance of Illuminate\\Http\\Request, instance of Nuwave\\Lighthouse\\GraphQL, instance of Illuminate\\Events\\Dispatcher, instance of Laragraph\\Utils\\RequestParser, instance of Nuwave\\Lighthouse\\Execution\\SingleResponse, instance of Nuwave\\Lighthouse\\Execution\\ContextFactory)"
             },
             {
-              "line": 266,
+              "line": 283,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
               "call": "Illuminate\\Routing\\ControllerDispatcher::dispatch(instance of Illuminate\\Routing\\Route, instance of Nuwave\\Lighthouse\\Http\\GraphQLController, '__invoke')"
             },
             {
-              "line": 212,
+              "line": 223,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
               "call": "Illuminate\\Routing\\Route::runController()"
             },
             {
-              "line": 808,
+              "line": 822,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Route::run()"
             },
             {
-              "line": 170,
+              "line": 181,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Routing\\Router::Illuminate\\Routing\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Routing\\Router::{closure:Illuminate\\Routing\\Router::runRouteWithinStack():821}(instance of Illuminate\\Http\\Request)"
             },
             {
               "line": 22,
               "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AttemptAuthentication.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():179}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Nuwave\\Lighthouse\\Http\\Middleware\\AttemptAuthentication::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 24,
+              "line": 23,
               "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AcceptJson.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Nuwave\\Lighthouse\\Http\\Middleware\\AcceptJson::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 127,
+              "line": 140,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 807,
+              "line": 821,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Pipeline\\Pipeline::then(instance of Closure)"
             },
             {
-              "line": 786,
+              "line": 802,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::runRouteWithinStack(instance of Illuminate\\Routing\\Route, instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 750,
+              "line": 768,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::runRoute(instance of Illuminate\\Http\\Request, instance of Illuminate\\Routing\\Route)"
             },
             {
-              "line": 739,
+              "line": 758,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::dispatchToRoute(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 201,
+              "line": 202,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Routing\\Router::dispatch(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 170,
+              "line": 181,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Foundation\\Http\\Kernel::Illuminate\\Foundation\\Http\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Foundation\\Http\\Kernel::{closure:Illuminate\\Foundation\\Http\\Kernel::dispatchToRouter():199}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 21,
+              "line": 40,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():179}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 31,
+              "line": 30,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 21,
+              "line": 40,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 51,
+              "line": 52,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TrimStrings::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 27,
+              "line": 28,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\ValidatePostSize::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 110,
+              "line": 109,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 49,
+              "line": 59,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\HandleCors::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 58,
+              "line": 63,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\TrustProxies::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 22,
+              "line": 20,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 127,
-              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "line": 26,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php",
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 176,
+              "line": 220,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+              "call": "Illuminate\\Http\\Middleware\\ValidatePathEncoding::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
+            },
+            {
+              "line": 140,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
+            },
+            {
+              "line": 177,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Pipeline\\Pipeline::then(instance of Closure)"
             },
             {
-              "line": 145,
+              "line": 146,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Foundation\\Http\\Kernel::sendRequestThroughRouter(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 1220,
+              "line": 1225,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
               "call": "Illuminate\\Foundation\\Http\\Kernel::handle(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 17,
+              "line": 20,
               "file": "/app/public/index.php",
               "call": "Illuminate\\Foundation\\Application::handleRequest(instance of Illuminate\\Http\\Request)"
             },
@@ -629,7 +332,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php"
             }
           ],
-          "line": 153,
+          "line": 154,
           "file": "/app/vendor/webonyx/graphql-php/src/Server/Helper.php"
         }
       }
@@ -646,7 +349,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
   "statusText": "OK",
   "status": 200,
   "headers": {
-    "x-powered-by": "PHP/8.2.19",
+    "x-powered-by": "PHP/8.4.28",
     "host": "localhost:4000",
     "date": "<timestamp>",
     "content-type": "application/json",
@@ -660,22 +363,22 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
         "extensions": {
           "trace": [
             {
-              "line": 193,
+              "line": 235,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "GraphQL\\Server\\Helper::validateOperationParams(instance of GraphQL\\Server\\OperationParams)"
             },
             {
-              "line": 173,
+              "line": 215,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "Nuwave\\Lighthouse\\GraphQL::executeOperation(instance of GraphQL\\Server\\OperationParams, instance of Nuwave\\Lighthouse\\Execution\\HttpGraphQLContext)"
             },
             {
-              "line": 107,
+              "line": 109,
               "file": "/app/vendor/nuwave/lighthouse/src/Support/Utils.php",
-              "call": "Nuwave\\Lighthouse\\GraphQL::Nuwave\\Lighthouse\\{closure}(instance of GraphQL\\Server\\OperationParams)"
+              "call": "Nuwave\\Lighthouse\\GraphQL::{closure:Nuwave\\Lighthouse\\GraphQL::executeOperationOrOperations():215}(instance of GraphQL\\Server\\OperationParams)"
             },
             {
-              "line": 169,
+              "line": 213,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "Nuwave\\Lighthouse\\Support\\Utils::mapEach(instance of Closure, instance of GraphQL\\Server\\OperationParams)"
             },
@@ -685,187 +388,197 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
               "call": "Nuwave\\Lighthouse\\GraphQL::executeOperationOrOperations(instance of GraphQL\\Server\\OperationParams, instance of Nuwave\\Lighthouse\\Execution\\HttpGraphQLContext)"
             },
             {
-              "line": 47,
+              "line": 43,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php",
               "call": "Nuwave\\Lighthouse\\Http\\GraphQLController::__invoke(instance of Illuminate\\Http\\Request, instance of Nuwave\\Lighthouse\\GraphQL, instance of Illuminate\\Events\\Dispatcher, instance of Laragraph\\Utils\\RequestParser, instance of Nuwave\\Lighthouse\\Execution\\SingleResponse, instance of Nuwave\\Lighthouse\\Execution\\ContextFactory)"
             },
             {
-              "line": 266,
+              "line": 283,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
               "call": "Illuminate\\Routing\\ControllerDispatcher::dispatch(instance of Illuminate\\Routing\\Route, instance of Nuwave\\Lighthouse\\Http\\GraphQLController, '__invoke')"
             },
             {
-              "line": 212,
+              "line": 223,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
               "call": "Illuminate\\Routing\\Route::runController()"
             },
             {
-              "line": 808,
+              "line": 822,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Route::run()"
             },
             {
-              "line": 170,
+              "line": 181,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Routing\\Router::Illuminate\\Routing\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Routing\\Router::{closure:Illuminate\\Routing\\Router::runRouteWithinStack():821}(instance of Illuminate\\Http\\Request)"
             },
             {
               "line": 22,
               "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AttemptAuthentication.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():179}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Nuwave\\Lighthouse\\Http\\Middleware\\AttemptAuthentication::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 24,
+              "line": 23,
               "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AcceptJson.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Nuwave\\Lighthouse\\Http\\Middleware\\AcceptJson::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 127,
+              "line": 140,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 807,
+              "line": 821,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Pipeline\\Pipeline::then(instance of Closure)"
             },
             {
-              "line": 786,
+              "line": 802,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::runRouteWithinStack(instance of Illuminate\\Routing\\Route, instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 750,
+              "line": 768,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::runRoute(instance of Illuminate\\Http\\Request, instance of Illuminate\\Routing\\Route)"
             },
             {
-              "line": 739,
+              "line": 758,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::dispatchToRoute(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 201,
+              "line": 202,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Routing\\Router::dispatch(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 170,
+              "line": 181,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Foundation\\Http\\Kernel::Illuminate\\Foundation\\Http\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Foundation\\Http\\Kernel::{closure:Illuminate\\Foundation\\Http\\Kernel::dispatchToRouter():199}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 21,
+              "line": 40,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():179}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 31,
+              "line": 30,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 21,
+              "line": 40,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 51,
+              "line": 52,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TrimStrings::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 27,
+              "line": 28,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\ValidatePostSize::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 110,
+              "line": 109,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 49,
+              "line": 59,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\HandleCors::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 58,
+              "line": 63,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\TrustProxies::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 22,
+              "line": 20,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 127,
-              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "line": 26,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php",
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 176,
+              "line": 220,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+              "call": "Illuminate\\Http\\Middleware\\ValidatePathEncoding::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
+            },
+            {
+              "line": 140,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
+            },
+            {
+              "line": 177,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Pipeline\\Pipeline::then(instance of Closure)"
             },
             {
-              "line": 145,
+              "line": 146,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Foundation\\Http\\Kernel::sendRequestThroughRouter(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 1220,
+              "line": 1225,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
               "call": "Illuminate\\Foundation\\Http\\Kernel::handle(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 17,
+              "line": 20,
               "file": "/app/public/index.php",
               "call": "Illuminate\\Foundation\\Application::handleRequest(instance of Illuminate\\Http\\Request)"
             },
@@ -875,7 +588,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php"
             }
           ],
-          "line": 157,
+          "line": 158,
           "file": "/app/vendor/webonyx/graphql-php/src/Server/Helper.php"
         }
       }
@@ -892,7 +605,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
   "statusText": "OK",
   "status": 200,
   "headers": {
-    "x-powered-by": "PHP/8.2.19",
+    "x-powered-by": "PHP/8.4.28",
     "host": "localhost:4000",
     "date": "<timestamp>",
     "content-type": "application/json",
@@ -906,22 +619,22 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
         "extensions": {
           "trace": [
             {
-              "line": 193,
+              "line": 235,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "GraphQL\\Server\\Helper::validateOperationParams(instance of GraphQL\\Server\\OperationParams)"
             },
             {
-              "line": 173,
+              "line": 215,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "Nuwave\\Lighthouse\\GraphQL::executeOperation(instance of GraphQL\\Server\\OperationParams, instance of Nuwave\\Lighthouse\\Execution\\HttpGraphQLContext)"
             },
             {
-              "line": 107,
+              "line": 109,
               "file": "/app/vendor/nuwave/lighthouse/src/Support/Utils.php",
-              "call": "Nuwave\\Lighthouse\\GraphQL::Nuwave\\Lighthouse\\{closure}(instance of GraphQL\\Server\\OperationParams)"
+              "call": "Nuwave\\Lighthouse\\GraphQL::{closure:Nuwave\\Lighthouse\\GraphQL::executeOperationOrOperations():215}(instance of GraphQL\\Server\\OperationParams)"
             },
             {
-              "line": 169,
+              "line": 213,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "Nuwave\\Lighthouse\\Support\\Utils::mapEach(instance of Closure, instance of GraphQL\\Server\\OperationParams)"
             },
@@ -931,187 +644,197 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
               "call": "Nuwave\\Lighthouse\\GraphQL::executeOperationOrOperations(instance of GraphQL\\Server\\OperationParams, instance of Nuwave\\Lighthouse\\Execution\\HttpGraphQLContext)"
             },
             {
-              "line": 47,
+              "line": 43,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php",
               "call": "Nuwave\\Lighthouse\\Http\\GraphQLController::__invoke(instance of Illuminate\\Http\\Request, instance of Nuwave\\Lighthouse\\GraphQL, instance of Illuminate\\Events\\Dispatcher, instance of Laragraph\\Utils\\RequestParser, instance of Nuwave\\Lighthouse\\Execution\\SingleResponse, instance of Nuwave\\Lighthouse\\Execution\\ContextFactory)"
             },
             {
-              "line": 266,
+              "line": 283,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
               "call": "Illuminate\\Routing\\ControllerDispatcher::dispatch(instance of Illuminate\\Routing\\Route, instance of Nuwave\\Lighthouse\\Http\\GraphQLController, '__invoke')"
             },
             {
-              "line": 212,
+              "line": 223,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
               "call": "Illuminate\\Routing\\Route::runController()"
             },
             {
-              "line": 808,
+              "line": 822,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Route::run()"
             },
             {
-              "line": 170,
+              "line": 181,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Routing\\Router::Illuminate\\Routing\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Routing\\Router::{closure:Illuminate\\Routing\\Router::runRouteWithinStack():821}(instance of Illuminate\\Http\\Request)"
             },
             {
               "line": 22,
               "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AttemptAuthentication.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():179}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Nuwave\\Lighthouse\\Http\\Middleware\\AttemptAuthentication::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 24,
+              "line": 23,
               "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AcceptJson.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Nuwave\\Lighthouse\\Http\\Middleware\\AcceptJson::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 127,
+              "line": 140,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 807,
+              "line": 821,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Pipeline\\Pipeline::then(instance of Closure)"
             },
             {
-              "line": 786,
+              "line": 802,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::runRouteWithinStack(instance of Illuminate\\Routing\\Route, instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 750,
+              "line": 768,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::runRoute(instance of Illuminate\\Http\\Request, instance of Illuminate\\Routing\\Route)"
             },
             {
-              "line": 739,
+              "line": 758,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::dispatchToRoute(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 201,
+              "line": 202,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Routing\\Router::dispatch(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 170,
+              "line": 181,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Foundation\\Http\\Kernel::Illuminate\\Foundation\\Http\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Foundation\\Http\\Kernel::{closure:Illuminate\\Foundation\\Http\\Kernel::dispatchToRouter():199}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 21,
+              "line": 40,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():179}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 31,
+              "line": 30,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 21,
+              "line": 40,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 51,
+              "line": 52,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TrimStrings::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 27,
+              "line": 28,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\ValidatePostSize::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 110,
+              "line": 109,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 49,
+              "line": 59,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\HandleCors::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 58,
+              "line": 63,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\TrustProxies::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 22,
+              "line": 20,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 127,
-              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "line": 26,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php",
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 176,
+              "line": 220,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+              "call": "Illuminate\\Http\\Middleware\\ValidatePathEncoding::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
+            },
+            {
+              "line": 140,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
+            },
+            {
+              "line": 177,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Pipeline\\Pipeline::then(instance of Closure)"
             },
             {
-              "line": 145,
+              "line": 146,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Foundation\\Http\\Kernel::sendRequestThroughRouter(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 1220,
+              "line": 1225,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
               "call": "Illuminate\\Foundation\\Http\\Kernel::handle(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 17,
+              "line": 20,
               "file": "/app/public/index.php",
               "call": "Illuminate\\Foundation\\Application::handleRequest(instance of Illuminate\\Http\\Request)"
             },
@@ -1121,7 +844,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php"
             }
           ],
-          "line": 157,
+          "line": 158,
           "file": "/app/vendor/webonyx/graphql-php/src/Server/Helper.php"
         }
       }
@@ -1138,7 +861,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
   "statusText": "OK",
   "status": 200,
   "headers": {
-    "x-powered-by": "PHP/8.2.19",
+    "x-powered-by": "PHP/8.4.28",
     "host": "localhost:4000",
     "date": "<timestamp>",
     "content-type": "application/json",
@@ -1152,22 +875,22 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
         "extensions": {
           "trace": [
             {
-              "line": 193,
+              "line": 235,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "GraphQL\\Server\\Helper::validateOperationParams(instance of GraphQL\\Server\\OperationParams)"
             },
             {
-              "line": 173,
+              "line": 215,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "Nuwave\\Lighthouse\\GraphQL::executeOperation(instance of GraphQL\\Server\\OperationParams, instance of Nuwave\\Lighthouse\\Execution\\HttpGraphQLContext)"
             },
             {
-              "line": 107,
+              "line": 109,
               "file": "/app/vendor/nuwave/lighthouse/src/Support/Utils.php",
-              "call": "Nuwave\\Lighthouse\\GraphQL::Nuwave\\Lighthouse\\{closure}(instance of GraphQL\\Server\\OperationParams)"
+              "call": "Nuwave\\Lighthouse\\GraphQL::{closure:Nuwave\\Lighthouse\\GraphQL::executeOperationOrOperations():215}(instance of GraphQL\\Server\\OperationParams)"
             },
             {
-              "line": 169,
+              "line": 213,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "Nuwave\\Lighthouse\\Support\\Utils::mapEach(instance of Closure, instance of GraphQL\\Server\\OperationParams)"
             },
@@ -1177,187 +900,197 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
               "call": "Nuwave\\Lighthouse\\GraphQL::executeOperationOrOperations(instance of GraphQL\\Server\\OperationParams, instance of Nuwave\\Lighthouse\\Execution\\HttpGraphQLContext)"
             },
             {
-              "line": 47,
+              "line": 43,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php",
               "call": "Nuwave\\Lighthouse\\Http\\GraphQLController::__invoke(instance of Illuminate\\Http\\Request, instance of Nuwave\\Lighthouse\\GraphQL, instance of Illuminate\\Events\\Dispatcher, instance of Laragraph\\Utils\\RequestParser, instance of Nuwave\\Lighthouse\\Execution\\SingleResponse, instance of Nuwave\\Lighthouse\\Execution\\ContextFactory)"
             },
             {
-              "line": 266,
+              "line": 283,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
               "call": "Illuminate\\Routing\\ControllerDispatcher::dispatch(instance of Illuminate\\Routing\\Route, instance of Nuwave\\Lighthouse\\Http\\GraphQLController, '__invoke')"
             },
             {
-              "line": 212,
+              "line": 223,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
               "call": "Illuminate\\Routing\\Route::runController()"
             },
             {
-              "line": 808,
+              "line": 822,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Route::run()"
             },
             {
-              "line": 170,
+              "line": 181,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Routing\\Router::Illuminate\\Routing\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Routing\\Router::{closure:Illuminate\\Routing\\Router::runRouteWithinStack():821}(instance of Illuminate\\Http\\Request)"
             },
             {
               "line": 22,
               "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AttemptAuthentication.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():179}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Nuwave\\Lighthouse\\Http\\Middleware\\AttemptAuthentication::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 24,
+              "line": 23,
               "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AcceptJson.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Nuwave\\Lighthouse\\Http\\Middleware\\AcceptJson::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 127,
+              "line": 140,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 807,
+              "line": 821,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Pipeline\\Pipeline::then(instance of Closure)"
             },
             {
-              "line": 786,
+              "line": 802,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::runRouteWithinStack(instance of Illuminate\\Routing\\Route, instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 750,
+              "line": 768,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::runRoute(instance of Illuminate\\Http\\Request, instance of Illuminate\\Routing\\Route)"
             },
             {
-              "line": 739,
+              "line": 758,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::dispatchToRoute(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 201,
+              "line": 202,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Routing\\Router::dispatch(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 170,
+              "line": 181,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Foundation\\Http\\Kernel::Illuminate\\Foundation\\Http\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Foundation\\Http\\Kernel::{closure:Illuminate\\Foundation\\Http\\Kernel::dispatchToRouter():199}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 21,
+              "line": 40,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():179}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 31,
+              "line": 30,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 21,
+              "line": 40,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 51,
+              "line": 52,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TrimStrings::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 27,
+              "line": 28,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\ValidatePostSize::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 110,
+              "line": 109,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 49,
+              "line": 59,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\HandleCors::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 58,
+              "line": 63,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\TrustProxies::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 22,
+              "line": 20,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 127,
-              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "line": 26,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php",
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 176,
+              "line": 220,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+              "call": "Illuminate\\Http\\Middleware\\ValidatePathEncoding::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
+            },
+            {
+              "line": 140,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
+            },
+            {
+              "line": 177,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Pipeline\\Pipeline::then(instance of Closure)"
             },
             {
-              "line": 145,
+              "line": 146,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Foundation\\Http\\Kernel::sendRequestThroughRouter(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 1220,
+              "line": 1225,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
               "call": "Illuminate\\Foundation\\Http\\Kernel::handle(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 17,
+              "line": 20,
               "file": "/app/public/index.php",
               "call": "Illuminate\\Foundation\\Application::handleRequest(instance of Illuminate\\Http\\Request)"
             },
@@ -1367,7 +1100,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php"
             }
           ],
-          "line": 157,
+          "line": 158,
           "file": "/app/vendor/webonyx/graphql-php/src/Server/Helper.php"
         }
       }
@@ -1384,7 +1117,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
   "statusText": "OK",
   "status": 200,
   "headers": {
-    "x-powered-by": "PHP/8.2.19",
+    "x-powered-by": "PHP/8.4.28",
     "host": "localhost:4000",
     "date": "<timestamp>",
     "content-type": "application/json",
@@ -1398,22 +1131,22 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
         "extensions": {
           "trace": [
             {
-              "line": 193,
+              "line": 235,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "GraphQL\\Server\\Helper::validateOperationParams(instance of GraphQL\\Server\\OperationParams)"
             },
             {
-              "line": 173,
+              "line": 215,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "Nuwave\\Lighthouse\\GraphQL::executeOperation(instance of GraphQL\\Server\\OperationParams, instance of Nuwave\\Lighthouse\\Execution\\HttpGraphQLContext)"
             },
             {
-              "line": 107,
+              "line": 109,
               "file": "/app/vendor/nuwave/lighthouse/src/Support/Utils.php",
-              "call": "Nuwave\\Lighthouse\\GraphQL::Nuwave\\Lighthouse\\{closure}(instance of GraphQL\\Server\\OperationParams)"
+              "call": "Nuwave\\Lighthouse\\GraphQL::{closure:Nuwave\\Lighthouse\\GraphQL::executeOperationOrOperations():215}(instance of GraphQL\\Server\\OperationParams)"
             },
             {
-              "line": 169,
+              "line": 213,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "Nuwave\\Lighthouse\\Support\\Utils::mapEach(instance of Closure, instance of GraphQL\\Server\\OperationParams)"
             },
@@ -1423,187 +1156,197 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
               "call": "Nuwave\\Lighthouse\\GraphQL::executeOperationOrOperations(instance of GraphQL\\Server\\OperationParams, instance of Nuwave\\Lighthouse\\Execution\\HttpGraphQLContext)"
             },
             {
-              "line": 47,
+              "line": 43,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php",
               "call": "Nuwave\\Lighthouse\\Http\\GraphQLController::__invoke(instance of Illuminate\\Http\\Request, instance of Nuwave\\Lighthouse\\GraphQL, instance of Illuminate\\Events\\Dispatcher, instance of Laragraph\\Utils\\RequestParser, instance of Nuwave\\Lighthouse\\Execution\\SingleResponse, instance of Nuwave\\Lighthouse\\Execution\\ContextFactory)"
             },
             {
-              "line": 266,
+              "line": 283,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
               "call": "Illuminate\\Routing\\ControllerDispatcher::dispatch(instance of Illuminate\\Routing\\Route, instance of Nuwave\\Lighthouse\\Http\\GraphQLController, '__invoke')"
             },
             {
-              "line": 212,
+              "line": 223,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
               "call": "Illuminate\\Routing\\Route::runController()"
             },
             {
-              "line": 808,
+              "line": 822,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Route::run()"
             },
             {
-              "line": 170,
+              "line": 181,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Routing\\Router::Illuminate\\Routing\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Routing\\Router::{closure:Illuminate\\Routing\\Router::runRouteWithinStack():821}(instance of Illuminate\\Http\\Request)"
             },
             {
               "line": 22,
               "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AttemptAuthentication.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():179}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Nuwave\\Lighthouse\\Http\\Middleware\\AttemptAuthentication::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 24,
+              "line": 23,
               "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AcceptJson.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Nuwave\\Lighthouse\\Http\\Middleware\\AcceptJson::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 127,
+              "line": 140,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 807,
+              "line": 821,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Pipeline\\Pipeline::then(instance of Closure)"
             },
             {
-              "line": 786,
+              "line": 802,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::runRouteWithinStack(instance of Illuminate\\Routing\\Route, instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 750,
+              "line": 768,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::runRoute(instance of Illuminate\\Http\\Request, instance of Illuminate\\Routing\\Route)"
             },
             {
-              "line": 739,
+              "line": 758,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::dispatchToRoute(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 201,
+              "line": 202,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Routing\\Router::dispatch(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 170,
+              "line": 181,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Foundation\\Http\\Kernel::Illuminate\\Foundation\\Http\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Foundation\\Http\\Kernel::{closure:Illuminate\\Foundation\\Http\\Kernel::dispatchToRouter():199}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 21,
+              "line": 40,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():179}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 31,
+              "line": 30,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 21,
+              "line": 40,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 51,
+              "line": 52,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TrimStrings::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 27,
+              "line": 28,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\ValidatePostSize::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 110,
+              "line": 109,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 49,
+              "line": 59,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\HandleCors::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 58,
+              "line": 63,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\TrustProxies::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 22,
+              "line": 20,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 127,
-              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "line": 26,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php",
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 176,
+              "line": 220,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+              "call": "Illuminate\\Http\\Middleware\\ValidatePathEncoding::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
+            },
+            {
+              "line": 140,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
+            },
+            {
+              "line": 177,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Pipeline\\Pipeline::then(instance of Closure)"
             },
             {
-              "line": 145,
+              "line": 146,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Foundation\\Http\\Kernel::sendRequestThroughRouter(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 1220,
+              "line": 1225,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
               "call": "Illuminate\\Foundation\\Http\\Kernel::handle(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 17,
+              "line": 20,
               "file": "/app/public/index.php",
               "call": "Illuminate\\Foundation\\Application::handleRequest(instance of Illuminate\\Http\\Request)"
             },
@@ -1613,7 +1356,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php"
             }
           ],
-          "line": 157,
+          "line": 158,
           "file": "/app/vendor/webonyx/graphql-php/src/Server/Helper.php"
         }
       }
@@ -1630,7 +1373,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
   "statusText": "OK",
   "status": 200,
   "headers": {
-    "x-powered-by": "PHP/8.2.19",
+    "x-powered-by": "PHP/8.4.28",
     "host": "localhost:4000",
     "date": "<timestamp>",
     "content-type": "application/json",
@@ -1644,22 +1387,22 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
         "extensions": {
           "trace": [
             {
-              "line": 193,
+              "line": 235,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "GraphQL\\Server\\Helper::validateOperationParams(instance of GraphQL\\Server\\OperationParams)"
             },
             {
-              "line": 173,
+              "line": 215,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "Nuwave\\Lighthouse\\GraphQL::executeOperation(instance of GraphQL\\Server\\OperationParams, instance of Nuwave\\Lighthouse\\Execution\\HttpGraphQLContext)"
             },
             {
-              "line": 107,
+              "line": 109,
               "file": "/app/vendor/nuwave/lighthouse/src/Support/Utils.php",
-              "call": "Nuwave\\Lighthouse\\GraphQL::Nuwave\\Lighthouse\\{closure}(instance of GraphQL\\Server\\OperationParams)"
+              "call": "Nuwave\\Lighthouse\\GraphQL::{closure:Nuwave\\Lighthouse\\GraphQL::executeOperationOrOperations():215}(instance of GraphQL\\Server\\OperationParams)"
             },
             {
-              "line": 169,
+              "line": 213,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "Nuwave\\Lighthouse\\Support\\Utils::mapEach(instance of Closure, instance of GraphQL\\Server\\OperationParams)"
             },
@@ -1669,187 +1412,197 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
               "call": "Nuwave\\Lighthouse\\GraphQL::executeOperationOrOperations(instance of GraphQL\\Server\\OperationParams, instance of Nuwave\\Lighthouse\\Execution\\HttpGraphQLContext)"
             },
             {
-              "line": 47,
+              "line": 43,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php",
               "call": "Nuwave\\Lighthouse\\Http\\GraphQLController::__invoke(instance of Illuminate\\Http\\Request, instance of Nuwave\\Lighthouse\\GraphQL, instance of Illuminate\\Events\\Dispatcher, instance of Laragraph\\Utils\\RequestParser, instance of Nuwave\\Lighthouse\\Execution\\SingleResponse, instance of Nuwave\\Lighthouse\\Execution\\ContextFactory)"
             },
             {
-              "line": 266,
+              "line": 283,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
               "call": "Illuminate\\Routing\\ControllerDispatcher::dispatch(instance of Illuminate\\Routing\\Route, instance of Nuwave\\Lighthouse\\Http\\GraphQLController, '__invoke')"
             },
             {
-              "line": 212,
+              "line": 223,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
               "call": "Illuminate\\Routing\\Route::runController()"
             },
             {
-              "line": 808,
+              "line": 822,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Route::run()"
             },
             {
-              "line": 170,
+              "line": 181,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Routing\\Router::Illuminate\\Routing\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Routing\\Router::{closure:Illuminate\\Routing\\Router::runRouteWithinStack():821}(instance of Illuminate\\Http\\Request)"
             },
             {
               "line": 22,
               "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AttemptAuthentication.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():179}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Nuwave\\Lighthouse\\Http\\Middleware\\AttemptAuthentication::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 24,
+              "line": 23,
               "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AcceptJson.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Nuwave\\Lighthouse\\Http\\Middleware\\AcceptJson::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 127,
+              "line": 140,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 807,
+              "line": 821,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Pipeline\\Pipeline::then(instance of Closure)"
             },
             {
-              "line": 786,
+              "line": 802,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::runRouteWithinStack(instance of Illuminate\\Routing\\Route, instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 750,
+              "line": 768,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::runRoute(instance of Illuminate\\Http\\Request, instance of Illuminate\\Routing\\Route)"
             },
             {
-              "line": 739,
+              "line": 758,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::dispatchToRoute(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 201,
+              "line": 202,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Routing\\Router::dispatch(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 170,
+              "line": 181,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Foundation\\Http\\Kernel::Illuminate\\Foundation\\Http\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Foundation\\Http\\Kernel::{closure:Illuminate\\Foundation\\Http\\Kernel::dispatchToRouter():199}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 21,
+              "line": 40,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():179}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 31,
+              "line": 30,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 21,
+              "line": 40,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 51,
+              "line": 52,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TrimStrings::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 27,
+              "line": 28,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\ValidatePostSize::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 110,
+              "line": 109,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 49,
+              "line": 59,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\HandleCors::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 58,
+              "line": 63,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\TrustProxies::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 22,
+              "line": 20,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 127,
-              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "line": 26,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php",
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 176,
+              "line": 220,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+              "call": "Illuminate\\Http\\Middleware\\ValidatePathEncoding::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
+            },
+            {
+              "line": 140,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
+            },
+            {
+              "line": 177,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Pipeline\\Pipeline::then(instance of Closure)"
             },
             {
-              "line": 145,
+              "line": 146,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Foundation\\Http\\Kernel::sendRequestThroughRouter(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 1220,
+              "line": 1225,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
               "call": "Illuminate\\Foundation\\Http\\Kernel::handle(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 17,
+              "line": 20,
               "file": "/app/public/index.php",
               "call": "Illuminate\\Foundation\\Application::handleRequest(instance of Illuminate\\Http\\Request)"
             },
@@ -1859,7 +1612,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php"
             }
           ],
-          "line": 171,
+          "line": 172,
           "file": "/app/vendor/webonyx/graphql-php/src/Server/Helper.php"
         }
       }
@@ -1876,7 +1629,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
   "statusText": "OK",
   "status": 200,
   "headers": {
-    "x-powered-by": "PHP/8.2.19",
+    "x-powered-by": "PHP/8.4.28",
     "host": "localhost:4000",
     "date": "<timestamp>",
     "content-type": "application/json",
@@ -1890,22 +1643,22 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
         "extensions": {
           "trace": [
             {
-              "line": 193,
+              "line": 235,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "GraphQL\\Server\\Helper::validateOperationParams(instance of GraphQL\\Server\\OperationParams)"
             },
             {
-              "line": 173,
+              "line": 215,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "Nuwave\\Lighthouse\\GraphQL::executeOperation(instance of GraphQL\\Server\\OperationParams, instance of Nuwave\\Lighthouse\\Execution\\HttpGraphQLContext)"
             },
             {
-              "line": 107,
+              "line": 109,
               "file": "/app/vendor/nuwave/lighthouse/src/Support/Utils.php",
-              "call": "Nuwave\\Lighthouse\\GraphQL::Nuwave\\Lighthouse\\{closure}(instance of GraphQL\\Server\\OperationParams)"
+              "call": "Nuwave\\Lighthouse\\GraphQL::{closure:Nuwave\\Lighthouse\\GraphQL::executeOperationOrOperations():215}(instance of GraphQL\\Server\\OperationParams)"
             },
             {
-              "line": 169,
+              "line": 213,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "Nuwave\\Lighthouse\\Support\\Utils::mapEach(instance of Closure, instance of GraphQL\\Server\\OperationParams)"
             },
@@ -1915,187 +1668,197 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
               "call": "Nuwave\\Lighthouse\\GraphQL::executeOperationOrOperations(instance of GraphQL\\Server\\OperationParams, instance of Nuwave\\Lighthouse\\Execution\\HttpGraphQLContext)"
             },
             {
-              "line": 47,
+              "line": 43,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php",
               "call": "Nuwave\\Lighthouse\\Http\\GraphQLController::__invoke(instance of Illuminate\\Http\\Request, instance of Nuwave\\Lighthouse\\GraphQL, instance of Illuminate\\Events\\Dispatcher, instance of Laragraph\\Utils\\RequestParser, instance of Nuwave\\Lighthouse\\Execution\\SingleResponse, instance of Nuwave\\Lighthouse\\Execution\\ContextFactory)"
             },
             {
-              "line": 266,
+              "line": 283,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
               "call": "Illuminate\\Routing\\ControllerDispatcher::dispatch(instance of Illuminate\\Routing\\Route, instance of Nuwave\\Lighthouse\\Http\\GraphQLController, '__invoke')"
             },
             {
-              "line": 212,
+              "line": 223,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
               "call": "Illuminate\\Routing\\Route::runController()"
             },
             {
-              "line": 808,
+              "line": 822,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Route::run()"
             },
             {
-              "line": 170,
+              "line": 181,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Routing\\Router::Illuminate\\Routing\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Routing\\Router::{closure:Illuminate\\Routing\\Router::runRouteWithinStack():821}(instance of Illuminate\\Http\\Request)"
             },
             {
               "line": 22,
               "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AttemptAuthentication.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():179}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Nuwave\\Lighthouse\\Http\\Middleware\\AttemptAuthentication::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 24,
+              "line": 23,
               "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AcceptJson.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Nuwave\\Lighthouse\\Http\\Middleware\\AcceptJson::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 127,
+              "line": 140,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 807,
+              "line": 821,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Pipeline\\Pipeline::then(instance of Closure)"
             },
             {
-              "line": 786,
+              "line": 802,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::runRouteWithinStack(instance of Illuminate\\Routing\\Route, instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 750,
+              "line": 768,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::runRoute(instance of Illuminate\\Http\\Request, instance of Illuminate\\Routing\\Route)"
             },
             {
-              "line": 739,
+              "line": 758,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::dispatchToRoute(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 201,
+              "line": 202,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Routing\\Router::dispatch(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 170,
+              "line": 181,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Foundation\\Http\\Kernel::Illuminate\\Foundation\\Http\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Foundation\\Http\\Kernel::{closure:Illuminate\\Foundation\\Http\\Kernel::dispatchToRouter():199}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 21,
+              "line": 40,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():179}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 31,
+              "line": 30,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 21,
+              "line": 40,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 51,
+              "line": 52,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TrimStrings::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 27,
+              "line": 28,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\ValidatePostSize::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 110,
+              "line": 109,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 49,
+              "line": 59,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\HandleCors::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 58,
+              "line": 63,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\TrustProxies::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 22,
+              "line": 20,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 127,
-              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "line": 26,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php",
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 176,
+              "line": 220,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+              "call": "Illuminate\\Http\\Middleware\\ValidatePathEncoding::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
+            },
+            {
+              "line": 140,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
+            },
+            {
+              "line": 177,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Pipeline\\Pipeline::then(instance of Closure)"
             },
             {
-              "line": 145,
+              "line": 146,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Foundation\\Http\\Kernel::sendRequestThroughRouter(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 1220,
+              "line": 1225,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
               "call": "Illuminate\\Foundation\\Http\\Kernel::handle(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 17,
+              "line": 20,
               "file": "/app/public/index.php",
               "call": "Illuminate\\Foundation\\Application::handleRequest(instance of Illuminate\\Http\\Request)"
             },
@@ -2105,7 +1868,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php"
             }
           ],
-          "line": 171,
+          "line": 172,
           "file": "/app/vendor/webonyx/graphql-php/src/Server/Helper.php"
         }
       }
@@ -2122,7 +1885,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
   "statusText": "OK",
   "status": 200,
   "headers": {
-    "x-powered-by": "PHP/8.2.19",
+    "x-powered-by": "PHP/8.4.28",
     "host": "localhost:4000",
     "date": "<timestamp>",
     "content-type": "application/json",
@@ -2136,22 +1899,22 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
         "extensions": {
           "trace": [
             {
-              "line": 193,
+              "line": 235,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "GraphQL\\Server\\Helper::validateOperationParams(instance of GraphQL\\Server\\OperationParams)"
             },
             {
-              "line": 173,
+              "line": 215,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "Nuwave\\Lighthouse\\GraphQL::executeOperation(instance of GraphQL\\Server\\OperationParams, instance of Nuwave\\Lighthouse\\Execution\\HttpGraphQLContext)"
             },
             {
-              "line": 107,
+              "line": 109,
               "file": "/app/vendor/nuwave/lighthouse/src/Support/Utils.php",
-              "call": "Nuwave\\Lighthouse\\GraphQL::Nuwave\\Lighthouse\\{closure}(instance of GraphQL\\Server\\OperationParams)"
+              "call": "Nuwave\\Lighthouse\\GraphQL::{closure:Nuwave\\Lighthouse\\GraphQL::executeOperationOrOperations():215}(instance of GraphQL\\Server\\OperationParams)"
             },
             {
-              "line": 169,
+              "line": 213,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "Nuwave\\Lighthouse\\Support\\Utils::mapEach(instance of Closure, instance of GraphQL\\Server\\OperationParams)"
             },
@@ -2161,187 +1924,197 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
               "call": "Nuwave\\Lighthouse\\GraphQL::executeOperationOrOperations(instance of GraphQL\\Server\\OperationParams, instance of Nuwave\\Lighthouse\\Execution\\HttpGraphQLContext)"
             },
             {
-              "line": 47,
+              "line": 43,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php",
               "call": "Nuwave\\Lighthouse\\Http\\GraphQLController::__invoke(instance of Illuminate\\Http\\Request, instance of Nuwave\\Lighthouse\\GraphQL, instance of Illuminate\\Events\\Dispatcher, instance of Laragraph\\Utils\\RequestParser, instance of Nuwave\\Lighthouse\\Execution\\SingleResponse, instance of Nuwave\\Lighthouse\\Execution\\ContextFactory)"
             },
             {
-              "line": 266,
+              "line": 283,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
               "call": "Illuminate\\Routing\\ControllerDispatcher::dispatch(instance of Illuminate\\Routing\\Route, instance of Nuwave\\Lighthouse\\Http\\GraphQLController, '__invoke')"
             },
             {
-              "line": 212,
+              "line": 223,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
               "call": "Illuminate\\Routing\\Route::runController()"
             },
             {
-              "line": 808,
+              "line": 822,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Route::run()"
             },
             {
-              "line": 170,
+              "line": 181,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Routing\\Router::Illuminate\\Routing\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Routing\\Router::{closure:Illuminate\\Routing\\Router::runRouteWithinStack():821}(instance of Illuminate\\Http\\Request)"
             },
             {
               "line": 22,
               "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AttemptAuthentication.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():179}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Nuwave\\Lighthouse\\Http\\Middleware\\AttemptAuthentication::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 24,
+              "line": 23,
               "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AcceptJson.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Nuwave\\Lighthouse\\Http\\Middleware\\AcceptJson::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 127,
+              "line": 140,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 807,
+              "line": 821,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Pipeline\\Pipeline::then(instance of Closure)"
             },
             {
-              "line": 786,
+              "line": 802,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::runRouteWithinStack(instance of Illuminate\\Routing\\Route, instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 750,
+              "line": 768,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::runRoute(instance of Illuminate\\Http\\Request, instance of Illuminate\\Routing\\Route)"
             },
             {
-              "line": 739,
+              "line": 758,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::dispatchToRoute(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 201,
+              "line": 202,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Routing\\Router::dispatch(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 170,
+              "line": 181,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Foundation\\Http\\Kernel::Illuminate\\Foundation\\Http\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Foundation\\Http\\Kernel::{closure:Illuminate\\Foundation\\Http\\Kernel::dispatchToRouter():199}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 21,
+              "line": 40,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():179}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 31,
+              "line": 30,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 21,
+              "line": 40,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 51,
+              "line": 52,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TrimStrings::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 27,
+              "line": 28,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\ValidatePostSize::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 110,
+              "line": 109,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 49,
+              "line": 59,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\HandleCors::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 58,
+              "line": 63,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\TrustProxies::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 22,
+              "line": 20,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 127,
-              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "line": 26,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php",
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 176,
+              "line": 220,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+              "call": "Illuminate\\Http\\Middleware\\ValidatePathEncoding::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
+            },
+            {
+              "line": 140,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
+            },
+            {
+              "line": 177,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Pipeline\\Pipeline::then(instance of Closure)"
             },
             {
-              "line": 145,
+              "line": 146,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Foundation\\Http\\Kernel::sendRequestThroughRouter(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 1220,
+              "line": 1225,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
               "call": "Illuminate\\Foundation\\Http\\Kernel::handle(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 17,
+              "line": 20,
               "file": "/app/public/index.php",
               "call": "Illuminate\\Foundation\\Application::handleRequest(instance of Illuminate\\Http\\Request)"
             },
@@ -2351,7 +2124,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php"
             }
           ],
-          "line": 171,
+          "line": 172,
           "file": "/app/vendor/webonyx/graphql-php/src/Server/Helper.php"
         }
       }
@@ -2368,7 +2141,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
   "statusText": "OK",
   "status": 200,
   "headers": {
-    "x-powered-by": "PHP/8.2.19",
+    "x-powered-by": "PHP/8.4.28",
     "host": "localhost:4000",
     "date": "<timestamp>",
     "content-type": "application/json",
@@ -2382,22 +2155,22 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
         "extensions": {
           "trace": [
             {
-              "line": 193,
+              "line": 235,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "GraphQL\\Server\\Helper::validateOperationParams(instance of GraphQL\\Server\\OperationParams)"
             },
             {
-              "line": 173,
+              "line": 215,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "Nuwave\\Lighthouse\\GraphQL::executeOperation(instance of GraphQL\\Server\\OperationParams, instance of Nuwave\\Lighthouse\\Execution\\HttpGraphQLContext)"
             },
             {
-              "line": 107,
+              "line": 109,
               "file": "/app/vendor/nuwave/lighthouse/src/Support/Utils.php",
-              "call": "Nuwave\\Lighthouse\\GraphQL::Nuwave\\Lighthouse\\{closure}(instance of GraphQL\\Server\\OperationParams)"
+              "call": "Nuwave\\Lighthouse\\GraphQL::{closure:Nuwave\\Lighthouse\\GraphQL::executeOperationOrOperations():215}(instance of GraphQL\\Server\\OperationParams)"
             },
             {
-              "line": 169,
+              "line": 213,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "Nuwave\\Lighthouse\\Support\\Utils::mapEach(instance of Closure, instance of GraphQL\\Server\\OperationParams)"
             },
@@ -2407,187 +2180,197 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
               "call": "Nuwave\\Lighthouse\\GraphQL::executeOperationOrOperations(instance of GraphQL\\Server\\OperationParams, instance of Nuwave\\Lighthouse\\Execution\\HttpGraphQLContext)"
             },
             {
-              "line": 47,
+              "line": 43,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php",
               "call": "Nuwave\\Lighthouse\\Http\\GraphQLController::__invoke(instance of Illuminate\\Http\\Request, instance of Nuwave\\Lighthouse\\GraphQL, instance of Illuminate\\Events\\Dispatcher, instance of Laragraph\\Utils\\RequestParser, instance of Nuwave\\Lighthouse\\Execution\\SingleResponse, instance of Nuwave\\Lighthouse\\Execution\\ContextFactory)"
             },
             {
-              "line": 266,
+              "line": 283,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
               "call": "Illuminate\\Routing\\ControllerDispatcher::dispatch(instance of Illuminate\\Routing\\Route, instance of Nuwave\\Lighthouse\\Http\\GraphQLController, '__invoke')"
             },
             {
-              "line": 212,
+              "line": 223,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
               "call": "Illuminate\\Routing\\Route::runController()"
             },
             {
-              "line": 808,
+              "line": 822,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Route::run()"
             },
             {
-              "line": 170,
+              "line": 181,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Routing\\Router::Illuminate\\Routing\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Routing\\Router::{closure:Illuminate\\Routing\\Router::runRouteWithinStack():821}(instance of Illuminate\\Http\\Request)"
             },
             {
               "line": 22,
               "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AttemptAuthentication.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():179}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Nuwave\\Lighthouse\\Http\\Middleware\\AttemptAuthentication::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 24,
+              "line": 23,
               "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AcceptJson.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Nuwave\\Lighthouse\\Http\\Middleware\\AcceptJson::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 127,
+              "line": 140,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 807,
+              "line": 821,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Pipeline\\Pipeline::then(instance of Closure)"
             },
             {
-              "line": 786,
+              "line": 802,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::runRouteWithinStack(instance of Illuminate\\Routing\\Route, instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 750,
+              "line": 768,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::runRoute(instance of Illuminate\\Http\\Request, instance of Illuminate\\Routing\\Route)"
             },
             {
-              "line": 739,
+              "line": 758,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::dispatchToRoute(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 201,
+              "line": 202,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Routing\\Router::dispatch(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 170,
+              "line": 181,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Foundation\\Http\\Kernel::Illuminate\\Foundation\\Http\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Foundation\\Http\\Kernel::{closure:Illuminate\\Foundation\\Http\\Kernel::dispatchToRouter():199}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 21,
+              "line": 40,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():179}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 31,
+              "line": 30,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 21,
+              "line": 40,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 51,
+              "line": 52,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TrimStrings::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 27,
+              "line": 28,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\ValidatePostSize::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 110,
+              "line": 109,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 49,
+              "line": 59,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\HandleCors::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 58,
+              "line": 63,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\TrustProxies::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 22,
+              "line": 20,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 127,
-              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "line": 26,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php",
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 176,
+              "line": 220,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+              "call": "Illuminate\\Http\\Middleware\\ValidatePathEncoding::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
+            },
+            {
+              "line": 140,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
+            },
+            {
+              "line": 177,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Pipeline\\Pipeline::then(instance of Closure)"
             },
             {
-              "line": 145,
+              "line": 146,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Foundation\\Http\\Kernel::sendRequestThroughRouter(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 1220,
+              "line": 1225,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
               "call": "Illuminate\\Foundation\\Http\\Kernel::handle(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 17,
+              "line": 20,
               "file": "/app/public/index.php",
               "call": "Illuminate\\Foundation\\Application::handleRequest(instance of Illuminate\\Http\\Request)"
             },
@@ -2597,7 +2380,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php"
             }
           ],
-          "line": 171,
+          "line": 172,
           "file": "/app/vendor/webonyx/graphql-php/src/Server/Helper.php"
         }
       }
@@ -2614,7 +2397,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
   "statusText": "OK",
   "status": 200,
   "headers": {
-    "x-powered-by": "PHP/8.2.19",
+    "x-powered-by": "PHP/8.4.28",
     "host": "localhost:4000",
     "date": "<timestamp>",
     "content-type": "application/json",
@@ -2628,22 +2411,22 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
         "extensions": {
           "trace": [
             {
-              "line": 193,
+              "line": 235,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "GraphQL\\Server\\Helper::validateOperationParams(instance of GraphQL\\Server\\OperationParams)"
             },
             {
-              "line": 173,
+              "line": 215,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "Nuwave\\Lighthouse\\GraphQL::executeOperation(instance of GraphQL\\Server\\OperationParams, instance of Nuwave\\Lighthouse\\Execution\\HttpGraphQLContext)"
             },
             {
-              "line": 107,
+              "line": 109,
               "file": "/app/vendor/nuwave/lighthouse/src/Support/Utils.php",
-              "call": "Nuwave\\Lighthouse\\GraphQL::Nuwave\\Lighthouse\\{closure}(instance of GraphQL\\Server\\OperationParams)"
+              "call": "Nuwave\\Lighthouse\\GraphQL::{closure:Nuwave\\Lighthouse\\GraphQL::executeOperationOrOperations():215}(instance of GraphQL\\Server\\OperationParams)"
             },
             {
-              "line": 169,
+              "line": 213,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "Nuwave\\Lighthouse\\Support\\Utils::mapEach(instance of Closure, instance of GraphQL\\Server\\OperationParams)"
             },
@@ -2653,187 +2436,197 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
               "call": "Nuwave\\Lighthouse\\GraphQL::executeOperationOrOperations(instance of GraphQL\\Server\\OperationParams, instance of Nuwave\\Lighthouse\\Execution\\HttpGraphQLContext)"
             },
             {
-              "line": 47,
+              "line": 43,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php",
               "call": "Nuwave\\Lighthouse\\Http\\GraphQLController::__invoke(instance of Illuminate\\Http\\Request, instance of Nuwave\\Lighthouse\\GraphQL, instance of Illuminate\\Events\\Dispatcher, instance of Laragraph\\Utils\\RequestParser, instance of Nuwave\\Lighthouse\\Execution\\SingleResponse, instance of Nuwave\\Lighthouse\\Execution\\ContextFactory)"
             },
             {
-              "line": 266,
+              "line": 283,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
               "call": "Illuminate\\Routing\\ControllerDispatcher::dispatch(instance of Illuminate\\Routing\\Route, instance of Nuwave\\Lighthouse\\Http\\GraphQLController, '__invoke')"
             },
             {
-              "line": 212,
+              "line": 223,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
               "call": "Illuminate\\Routing\\Route::runController()"
             },
             {
-              "line": 808,
+              "line": 822,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Route::run()"
             },
             {
-              "line": 170,
+              "line": 181,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Routing\\Router::Illuminate\\Routing\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Routing\\Router::{closure:Illuminate\\Routing\\Router::runRouteWithinStack():821}(instance of Illuminate\\Http\\Request)"
             },
             {
               "line": 22,
               "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AttemptAuthentication.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():179}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Nuwave\\Lighthouse\\Http\\Middleware\\AttemptAuthentication::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 24,
+              "line": 23,
               "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AcceptJson.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Nuwave\\Lighthouse\\Http\\Middleware\\AcceptJson::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 127,
+              "line": 140,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 807,
+              "line": 821,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Pipeline\\Pipeline::then(instance of Closure)"
             },
             {
-              "line": 786,
+              "line": 802,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::runRouteWithinStack(instance of Illuminate\\Routing\\Route, instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 750,
+              "line": 768,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::runRoute(instance of Illuminate\\Http\\Request, instance of Illuminate\\Routing\\Route)"
             },
             {
-              "line": 739,
+              "line": 758,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::dispatchToRoute(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 201,
+              "line": 202,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Routing\\Router::dispatch(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 170,
+              "line": 181,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Foundation\\Http\\Kernel::Illuminate\\Foundation\\Http\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Foundation\\Http\\Kernel::{closure:Illuminate\\Foundation\\Http\\Kernel::dispatchToRouter():199}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 21,
+              "line": 40,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():179}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 31,
+              "line": 30,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 21,
+              "line": 40,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 51,
+              "line": 52,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TrimStrings::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 27,
+              "line": 28,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\ValidatePostSize::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 110,
+              "line": 109,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 49,
+              "line": 59,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\HandleCors::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 58,
+              "line": 63,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\TrustProxies::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 22,
+              "line": 20,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 127,
-              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "line": 26,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php",
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 176,
+              "line": 220,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+              "call": "Illuminate\\Http\\Middleware\\ValidatePathEncoding::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
+            },
+            {
+              "line": 140,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
+            },
+            {
+              "line": 177,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Pipeline\\Pipeline::then(instance of Closure)"
             },
             {
-              "line": 145,
+              "line": 146,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Foundation\\Http\\Kernel::sendRequestThroughRouter(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 1220,
+              "line": 1225,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
               "call": "Illuminate\\Foundation\\Http\\Kernel::handle(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 17,
+              "line": 20,
               "file": "/app/public/index.php",
               "call": "Illuminate\\Foundation\\Application::handleRequest(instance of Illuminate\\Http\\Request)"
             },
@@ -2843,7 +2636,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php"
             }
           ],
-          "line": 178,
+          "line": 179,
           "file": "/app/vendor/webonyx/graphql-php/src/Server/Helper.php"
         }
       }
@@ -2860,7 +2653,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
   "statusText": "OK",
   "status": 200,
   "headers": {
-    "x-powered-by": "PHP/8.2.19",
+    "x-powered-by": "PHP/8.4.28",
     "host": "localhost:4000",
     "date": "<timestamp>",
     "content-type": "application/json",
@@ -2874,22 +2667,22 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
         "extensions": {
           "trace": [
             {
-              "line": 193,
+              "line": 235,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "GraphQL\\Server\\Helper::validateOperationParams(instance of GraphQL\\Server\\OperationParams)"
             },
             {
-              "line": 173,
+              "line": 215,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "Nuwave\\Lighthouse\\GraphQL::executeOperation(instance of GraphQL\\Server\\OperationParams, instance of Nuwave\\Lighthouse\\Execution\\HttpGraphQLContext)"
             },
             {
-              "line": 107,
+              "line": 109,
               "file": "/app/vendor/nuwave/lighthouse/src/Support/Utils.php",
-              "call": "Nuwave\\Lighthouse\\GraphQL::Nuwave\\Lighthouse\\{closure}(instance of GraphQL\\Server\\OperationParams)"
+              "call": "Nuwave\\Lighthouse\\GraphQL::{closure:Nuwave\\Lighthouse\\GraphQL::executeOperationOrOperations():215}(instance of GraphQL\\Server\\OperationParams)"
             },
             {
-              "line": 169,
+              "line": 213,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "Nuwave\\Lighthouse\\Support\\Utils::mapEach(instance of Closure, instance of GraphQL\\Server\\OperationParams)"
             },
@@ -2899,187 +2692,197 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
               "call": "Nuwave\\Lighthouse\\GraphQL::executeOperationOrOperations(instance of GraphQL\\Server\\OperationParams, instance of Nuwave\\Lighthouse\\Execution\\HttpGraphQLContext)"
             },
             {
-              "line": 47,
+              "line": 43,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php",
               "call": "Nuwave\\Lighthouse\\Http\\GraphQLController::__invoke(instance of Illuminate\\Http\\Request, instance of Nuwave\\Lighthouse\\GraphQL, instance of Illuminate\\Events\\Dispatcher, instance of Laragraph\\Utils\\RequestParser, instance of Nuwave\\Lighthouse\\Execution\\SingleResponse, instance of Nuwave\\Lighthouse\\Execution\\ContextFactory)"
             },
             {
-              "line": 266,
+              "line": 283,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
               "call": "Illuminate\\Routing\\ControllerDispatcher::dispatch(instance of Illuminate\\Routing\\Route, instance of Nuwave\\Lighthouse\\Http\\GraphQLController, '__invoke')"
             },
             {
-              "line": 212,
+              "line": 223,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
               "call": "Illuminate\\Routing\\Route::runController()"
             },
             {
-              "line": 808,
+              "line": 822,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Route::run()"
             },
             {
-              "line": 170,
+              "line": 181,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Routing\\Router::Illuminate\\Routing\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Routing\\Router::{closure:Illuminate\\Routing\\Router::runRouteWithinStack():821}(instance of Illuminate\\Http\\Request)"
             },
             {
               "line": 22,
               "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AttemptAuthentication.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():179}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Nuwave\\Lighthouse\\Http\\Middleware\\AttemptAuthentication::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 24,
+              "line": 23,
               "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AcceptJson.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Nuwave\\Lighthouse\\Http\\Middleware\\AcceptJson::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 127,
+              "line": 140,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 807,
+              "line": 821,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Pipeline\\Pipeline::then(instance of Closure)"
             },
             {
-              "line": 786,
+              "line": 802,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::runRouteWithinStack(instance of Illuminate\\Routing\\Route, instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 750,
+              "line": 768,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::runRoute(instance of Illuminate\\Http\\Request, instance of Illuminate\\Routing\\Route)"
             },
             {
-              "line": 739,
+              "line": 758,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::dispatchToRoute(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 201,
+              "line": 202,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Routing\\Router::dispatch(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 170,
+              "line": 181,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Foundation\\Http\\Kernel::Illuminate\\Foundation\\Http\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Foundation\\Http\\Kernel::{closure:Illuminate\\Foundation\\Http\\Kernel::dispatchToRouter():199}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 21,
+              "line": 40,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():179}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 31,
+              "line": 30,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 21,
+              "line": 40,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 51,
+              "line": 52,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TrimStrings::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 27,
+              "line": 28,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\ValidatePostSize::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 110,
+              "line": 109,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 49,
+              "line": 59,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\HandleCors::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 58,
+              "line": 63,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\TrustProxies::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 22,
+              "line": 20,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 127,
-              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "line": 26,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php",
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 176,
+              "line": 220,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+              "call": "Illuminate\\Http\\Middleware\\ValidatePathEncoding::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
+            },
+            {
+              "line": 140,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
+            },
+            {
+              "line": 177,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Pipeline\\Pipeline::then(instance of Closure)"
             },
             {
-              "line": 145,
+              "line": 146,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Foundation\\Http\\Kernel::sendRequestThroughRouter(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 1220,
+              "line": 1225,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
               "call": "Illuminate\\Foundation\\Http\\Kernel::handle(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 17,
+              "line": 20,
               "file": "/app/public/index.php",
               "call": "Illuminate\\Foundation\\Application::handleRequest(instance of Illuminate\\Http\\Request)"
             },
@@ -3089,7 +2892,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php"
             }
           ],
-          "line": 178,
+          "line": 179,
           "file": "/app/vendor/webonyx/graphql-php/src/Server/Helper.php"
         }
       }
@@ -3106,7 +2909,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
   "statusText": "OK",
   "status": 200,
   "headers": {
-    "x-powered-by": "PHP/8.2.19",
+    "x-powered-by": "PHP/8.4.28",
     "host": "localhost:4000",
     "date": "<timestamp>",
     "content-type": "application/json",
@@ -3120,22 +2923,22 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
         "extensions": {
           "trace": [
             {
-              "line": 193,
+              "line": 235,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "GraphQL\\Server\\Helper::validateOperationParams(instance of GraphQL\\Server\\OperationParams)"
             },
             {
-              "line": 173,
+              "line": 215,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "Nuwave\\Lighthouse\\GraphQL::executeOperation(instance of GraphQL\\Server\\OperationParams, instance of Nuwave\\Lighthouse\\Execution\\HttpGraphQLContext)"
             },
             {
-              "line": 107,
+              "line": 109,
               "file": "/app/vendor/nuwave/lighthouse/src/Support/Utils.php",
-              "call": "Nuwave\\Lighthouse\\GraphQL::Nuwave\\Lighthouse\\{closure}(instance of GraphQL\\Server\\OperationParams)"
+              "call": "Nuwave\\Lighthouse\\GraphQL::{closure:Nuwave\\Lighthouse\\GraphQL::executeOperationOrOperations():215}(instance of GraphQL\\Server\\OperationParams)"
             },
             {
-              "line": 169,
+              "line": 213,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "Nuwave\\Lighthouse\\Support\\Utils::mapEach(instance of Closure, instance of GraphQL\\Server\\OperationParams)"
             },
@@ -3145,187 +2948,197 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
               "call": "Nuwave\\Lighthouse\\GraphQL::executeOperationOrOperations(instance of GraphQL\\Server\\OperationParams, instance of Nuwave\\Lighthouse\\Execution\\HttpGraphQLContext)"
             },
             {
-              "line": 47,
+              "line": 43,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php",
               "call": "Nuwave\\Lighthouse\\Http\\GraphQLController::__invoke(instance of Illuminate\\Http\\Request, instance of Nuwave\\Lighthouse\\GraphQL, instance of Illuminate\\Events\\Dispatcher, instance of Laragraph\\Utils\\RequestParser, instance of Nuwave\\Lighthouse\\Execution\\SingleResponse, instance of Nuwave\\Lighthouse\\Execution\\ContextFactory)"
             },
             {
-              "line": 266,
+              "line": 283,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
               "call": "Illuminate\\Routing\\ControllerDispatcher::dispatch(instance of Illuminate\\Routing\\Route, instance of Nuwave\\Lighthouse\\Http\\GraphQLController, '__invoke')"
             },
             {
-              "line": 212,
+              "line": 223,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
               "call": "Illuminate\\Routing\\Route::runController()"
             },
             {
-              "line": 808,
+              "line": 822,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Route::run()"
             },
             {
-              "line": 170,
+              "line": 181,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Routing\\Router::Illuminate\\Routing\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Routing\\Router::{closure:Illuminate\\Routing\\Router::runRouteWithinStack():821}(instance of Illuminate\\Http\\Request)"
             },
             {
               "line": 22,
               "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AttemptAuthentication.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():179}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Nuwave\\Lighthouse\\Http\\Middleware\\AttemptAuthentication::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 24,
+              "line": 23,
               "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AcceptJson.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Nuwave\\Lighthouse\\Http\\Middleware\\AcceptJson::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 127,
+              "line": 140,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 807,
+              "line": 821,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Pipeline\\Pipeline::then(instance of Closure)"
             },
             {
-              "line": 786,
+              "line": 802,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::runRouteWithinStack(instance of Illuminate\\Routing\\Route, instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 750,
+              "line": 768,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::runRoute(instance of Illuminate\\Http\\Request, instance of Illuminate\\Routing\\Route)"
             },
             {
-              "line": 739,
+              "line": 758,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::dispatchToRoute(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 201,
+              "line": 202,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Routing\\Router::dispatch(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 170,
+              "line": 181,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Foundation\\Http\\Kernel::Illuminate\\Foundation\\Http\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Foundation\\Http\\Kernel::{closure:Illuminate\\Foundation\\Http\\Kernel::dispatchToRouter():199}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 21,
+              "line": 40,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():179}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 31,
+              "line": 30,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 21,
+              "line": 40,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 51,
+              "line": 52,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TrimStrings::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 27,
+              "line": 28,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\ValidatePostSize::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 110,
+              "line": 109,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 49,
+              "line": 59,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\HandleCors::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 58,
+              "line": 63,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\TrustProxies::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 22,
+              "line": 20,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 127,
-              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "line": 26,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php",
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 176,
+              "line": 220,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+              "call": "Illuminate\\Http\\Middleware\\ValidatePathEncoding::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
+            },
+            {
+              "line": 140,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
+            },
+            {
+              "line": 177,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Pipeline\\Pipeline::then(instance of Closure)"
             },
             {
-              "line": 145,
+              "line": 146,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Foundation\\Http\\Kernel::sendRequestThroughRouter(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 1220,
+              "line": 1225,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
               "call": "Illuminate\\Foundation\\Http\\Kernel::handle(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 17,
+              "line": 20,
               "file": "/app/public/index.php",
               "call": "Illuminate\\Foundation\\Application::handleRequest(instance of Illuminate\\Http\\Request)"
             },
@@ -3335,7 +3148,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php"
             }
           ],
-          "line": 178,
+          "line": 179,
           "file": "/app/vendor/webonyx/graphql-php/src/Server/Helper.php"
         }
       }
@@ -3352,7 +3165,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
   "statusText": "OK",
   "status": 200,
   "headers": {
-    "x-powered-by": "PHP/8.2.19",
+    "x-powered-by": "PHP/8.4.28",
     "host": "localhost:4000",
     "date": "<timestamp>",
     "content-type": "application/json",
@@ -3366,22 +3179,22 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
         "extensions": {
           "trace": [
             {
-              "line": 193,
+              "line": 235,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "GraphQL\\Server\\Helper::validateOperationParams(instance of GraphQL\\Server\\OperationParams)"
             },
             {
-              "line": 173,
+              "line": 215,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "Nuwave\\Lighthouse\\GraphQL::executeOperation(instance of GraphQL\\Server\\OperationParams, instance of Nuwave\\Lighthouse\\Execution\\HttpGraphQLContext)"
             },
             {
-              "line": 107,
+              "line": 109,
               "file": "/app/vendor/nuwave/lighthouse/src/Support/Utils.php",
-              "call": "Nuwave\\Lighthouse\\GraphQL::Nuwave\\Lighthouse\\{closure}(instance of GraphQL\\Server\\OperationParams)"
+              "call": "Nuwave\\Lighthouse\\GraphQL::{closure:Nuwave\\Lighthouse\\GraphQL::executeOperationOrOperations():215}(instance of GraphQL\\Server\\OperationParams)"
             },
             {
-              "line": 169,
+              "line": 213,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "Nuwave\\Lighthouse\\Support\\Utils::mapEach(instance of Closure, instance of GraphQL\\Server\\OperationParams)"
             },
@@ -3391,187 +3204,197 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
               "call": "Nuwave\\Lighthouse\\GraphQL::executeOperationOrOperations(instance of GraphQL\\Server\\OperationParams, instance of Nuwave\\Lighthouse\\Execution\\HttpGraphQLContext)"
             },
             {
-              "line": 47,
+              "line": 43,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php",
               "call": "Nuwave\\Lighthouse\\Http\\GraphQLController::__invoke(instance of Illuminate\\Http\\Request, instance of Nuwave\\Lighthouse\\GraphQL, instance of Illuminate\\Events\\Dispatcher, instance of Laragraph\\Utils\\RequestParser, instance of Nuwave\\Lighthouse\\Execution\\SingleResponse, instance of Nuwave\\Lighthouse\\Execution\\ContextFactory)"
             },
             {
-              "line": 266,
+              "line": 283,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
               "call": "Illuminate\\Routing\\ControllerDispatcher::dispatch(instance of Illuminate\\Routing\\Route, instance of Nuwave\\Lighthouse\\Http\\GraphQLController, '__invoke')"
             },
             {
-              "line": 212,
+              "line": 223,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
               "call": "Illuminate\\Routing\\Route::runController()"
             },
             {
-              "line": 808,
+              "line": 822,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Route::run()"
             },
             {
-              "line": 170,
+              "line": 181,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Routing\\Router::Illuminate\\Routing\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Routing\\Router::{closure:Illuminate\\Routing\\Router::runRouteWithinStack():821}(instance of Illuminate\\Http\\Request)"
             },
             {
               "line": 22,
               "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AttemptAuthentication.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():179}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Nuwave\\Lighthouse\\Http\\Middleware\\AttemptAuthentication::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 24,
+              "line": 23,
               "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AcceptJson.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Nuwave\\Lighthouse\\Http\\Middleware\\AcceptJson::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 127,
+              "line": 140,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 807,
+              "line": 821,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Pipeline\\Pipeline::then(instance of Closure)"
             },
             {
-              "line": 786,
+              "line": 802,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::runRouteWithinStack(instance of Illuminate\\Routing\\Route, instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 750,
+              "line": 768,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::runRoute(instance of Illuminate\\Http\\Request, instance of Illuminate\\Routing\\Route)"
             },
             {
-              "line": 739,
+              "line": 758,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::dispatchToRoute(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 201,
+              "line": 202,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Routing\\Router::dispatch(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 170,
+              "line": 181,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Foundation\\Http\\Kernel::Illuminate\\Foundation\\Http\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Foundation\\Http\\Kernel::{closure:Illuminate\\Foundation\\Http\\Kernel::dispatchToRouter():199}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 21,
+              "line": 40,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():179}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 31,
+              "line": 30,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 21,
+              "line": 40,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 51,
+              "line": 52,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TrimStrings::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 27,
+              "line": 28,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\ValidatePostSize::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 110,
+              "line": 109,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 49,
+              "line": 59,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\HandleCors::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 58,
+              "line": 63,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\TrustProxies::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 22,
+              "line": 20,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 127,
-              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "line": 26,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php",
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 176,
+              "line": 220,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+              "call": "Illuminate\\Http\\Middleware\\ValidatePathEncoding::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
+            },
+            {
+              "line": 140,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
+            },
+            {
+              "line": 177,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Pipeline\\Pipeline::then(instance of Closure)"
             },
             {
-              "line": 145,
+              "line": 146,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Foundation\\Http\\Kernel::sendRequestThroughRouter(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 1220,
+              "line": 1225,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
               "call": "Illuminate\\Foundation\\Http\\Kernel::handle(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 17,
+              "line": 20,
               "file": "/app/public/index.php",
               "call": "Illuminate\\Foundation\\Application::handleRequest(instance of Illuminate\\Http\\Request)"
             },
@@ -3581,7 +3404,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php"
             }
           ],
-          "line": 178,
+          "line": 179,
           "file": "/app/vendor/webonyx/graphql-php/src/Server/Helper.php"
         }
       }
@@ -3598,7 +3421,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
   "statusText": "OK",
   "status": 200,
   "headers": {
-    "x-powered-by": "PHP/8.2.19",
+    "x-powered-by": "PHP/8.4.28",
     "host": "localhost:4000",
     "date": "<timestamp>",
     "content-type": "application/json",
@@ -3621,7 +3444,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
   "statusText": "OK",
   "status": 200,
   "headers": {
-    "x-powered-by": "PHP/8.2.19",
+    "x-powered-by": "PHP/8.4.28",
     "host": "localhost:4000",
     "date": "<timestamp>",
     "content-type": "application/json",
@@ -3644,7 +3467,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
   "statusText": "OK",
   "status": 200,
   "headers": {
-    "x-powered-by": "PHP/8.2.19",
+    "x-powered-by": "PHP/8.4.28",
     "host": "localhost:4000",
     "date": "<timestamp>",
     "content-type": "application/json",
@@ -3667,7 +3490,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
   "statusText": "OK",
   "status": 200,
   "headers": {
-    "x-powered-by": "PHP/8.2.19",
+    "x-powered-by": "PHP/8.4.28",
     "host": "localhost:4000",
     "date": "<timestamp>",
     "content-type": "application/json",
@@ -3690,7 +3513,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
   "statusText": "OK",
   "status": 200,
   "headers": {
-    "x-powered-by": "PHP/8.2.19",
+    "x-powered-by": "PHP/8.4.28",
     "host": "localhost:4000",
     "date": "<timestamp>",
     "content-type": "application/json",
@@ -3704,22 +3527,22 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
         "extensions": {
           "trace": [
             {
-              "line": 193,
+              "line": 235,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "GraphQL\\Server\\Helper::validateOperationParams(instance of GraphQL\\Server\\OperationParams)"
             },
             {
-              "line": 173,
+              "line": 215,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "Nuwave\\Lighthouse\\GraphQL::executeOperation(instance of GraphQL\\Server\\OperationParams, instance of Nuwave\\Lighthouse\\Execution\\HttpGraphQLContext)"
             },
             {
-              "line": 107,
+              "line": 109,
               "file": "/app/vendor/nuwave/lighthouse/src/Support/Utils.php",
-              "call": "Nuwave\\Lighthouse\\GraphQL::Nuwave\\Lighthouse\\{closure}(instance of GraphQL\\Server\\OperationParams)"
+              "call": "Nuwave\\Lighthouse\\GraphQL::{closure:Nuwave\\Lighthouse\\GraphQL::executeOperationOrOperations():215}(instance of GraphQL\\Server\\OperationParams)"
             },
             {
-              "line": 169,
+              "line": 213,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "Nuwave\\Lighthouse\\Support\\Utils::mapEach(instance of Closure, instance of GraphQL\\Server\\OperationParams)"
             },
@@ -3729,187 +3552,197 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
               "call": "Nuwave\\Lighthouse\\GraphQL::executeOperationOrOperations(instance of GraphQL\\Server\\OperationParams, instance of Nuwave\\Lighthouse\\Execution\\HttpGraphQLContext)"
             },
             {
-              "line": 47,
+              "line": 43,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php",
               "call": "Nuwave\\Lighthouse\\Http\\GraphQLController::__invoke(instance of Illuminate\\Http\\Request, instance of Nuwave\\Lighthouse\\GraphQL, instance of Illuminate\\Events\\Dispatcher, instance of Laragraph\\Utils\\RequestParser, instance of Nuwave\\Lighthouse\\Execution\\SingleResponse, instance of Nuwave\\Lighthouse\\Execution\\ContextFactory)"
             },
             {
-              "line": 266,
+              "line": 283,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
               "call": "Illuminate\\Routing\\ControllerDispatcher::dispatch(instance of Illuminate\\Routing\\Route, instance of Nuwave\\Lighthouse\\Http\\GraphQLController, '__invoke')"
             },
             {
-              "line": 212,
+              "line": 223,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
               "call": "Illuminate\\Routing\\Route::runController()"
             },
             {
-              "line": 808,
+              "line": 822,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Route::run()"
             },
             {
-              "line": 170,
+              "line": 181,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Routing\\Router::Illuminate\\Routing\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Routing\\Router::{closure:Illuminate\\Routing\\Router::runRouteWithinStack():821}(instance of Illuminate\\Http\\Request)"
             },
             {
               "line": 22,
               "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AttemptAuthentication.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():179}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Nuwave\\Lighthouse\\Http\\Middleware\\AttemptAuthentication::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 24,
+              "line": 23,
               "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AcceptJson.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Nuwave\\Lighthouse\\Http\\Middleware\\AcceptJson::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 127,
+              "line": 140,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 807,
+              "line": 821,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Pipeline\\Pipeline::then(instance of Closure)"
             },
             {
-              "line": 786,
+              "line": 802,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::runRouteWithinStack(instance of Illuminate\\Routing\\Route, instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 750,
+              "line": 768,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::runRoute(instance of Illuminate\\Http\\Request, instance of Illuminate\\Routing\\Route)"
             },
             {
-              "line": 739,
+              "line": 758,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::dispatchToRoute(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 201,
+              "line": 202,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Routing\\Router::dispatch(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 170,
+              "line": 181,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Foundation\\Http\\Kernel::Illuminate\\Foundation\\Http\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Foundation\\Http\\Kernel::{closure:Illuminate\\Foundation\\Http\\Kernel::dispatchToRouter():199}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 21,
+              "line": 40,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():179}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 31,
+              "line": 30,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 21,
+              "line": 40,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 51,
+              "line": 52,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TrimStrings::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 27,
+              "line": 28,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\ValidatePostSize::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 110,
+              "line": 109,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 49,
+              "line": 59,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\HandleCors::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 58,
+              "line": 63,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\TrustProxies::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 22,
+              "line": 20,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 127,
-              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "line": 26,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php",
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 176,
+              "line": 220,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+              "call": "Illuminate\\Http\\Middleware\\ValidatePathEncoding::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
+            },
+            {
+              "line": 140,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
+            },
+            {
+              "line": 177,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Pipeline\\Pipeline::then(instance of Closure)"
             },
             {
-              "line": 145,
+              "line": 146,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Foundation\\Http\\Kernel::sendRequestThroughRouter(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 1220,
+              "line": 1225,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
               "call": "Illuminate\\Foundation\\Http\\Kernel::handle(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 17,
+              "line": 20,
               "file": "/app/public/index.php",
               "call": "Illuminate\\Foundation\\Application::handleRequest(instance of Illuminate\\Http\\Request)"
             },
@@ -3919,7 +3752,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php"
             }
           ],
-          "line": 153,
+          "line": 154,
           "file": "/app/vendor/webonyx/graphql-php/src/Server/Helper.php"
         }
       }
@@ -3936,7 +3769,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
   "statusText": "OK",
   "status": 200,
   "headers": {
-    "x-powered-by": "PHP/8.2.19",
+    "x-powered-by": "PHP/8.4.28",
     "host": "localhost:4000",
     "date": "<timestamp>",
     "content-type": "application/json",
@@ -3950,22 +3783,22 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
         "extensions": {
           "trace": [
             {
-              "line": 193,
+              "line": 235,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "GraphQL\\Server\\Helper::validateOperationParams(instance of GraphQL\\Server\\OperationParams)"
             },
             {
-              "line": 173,
+              "line": 215,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "Nuwave\\Lighthouse\\GraphQL::executeOperation(instance of GraphQL\\Server\\OperationParams, instance of Nuwave\\Lighthouse\\Execution\\HttpGraphQLContext)"
             },
             {
-              "line": 107,
+              "line": 109,
               "file": "/app/vendor/nuwave/lighthouse/src/Support/Utils.php",
-              "call": "Nuwave\\Lighthouse\\GraphQL::Nuwave\\Lighthouse\\{closure}(instance of GraphQL\\Server\\OperationParams)"
+              "call": "Nuwave\\Lighthouse\\GraphQL::{closure:Nuwave\\Lighthouse\\GraphQL::executeOperationOrOperations():215}(instance of GraphQL\\Server\\OperationParams)"
             },
             {
-              "line": 169,
+              "line": 213,
               "file": "/app/vendor/nuwave/lighthouse/src/GraphQL.php",
               "call": "Nuwave\\Lighthouse\\Support\\Utils::mapEach(instance of Closure, instance of GraphQL\\Server\\OperationParams)"
             },
@@ -3975,187 +3808,197 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
               "call": "Nuwave\\Lighthouse\\GraphQL::executeOperationOrOperations(instance of GraphQL\\Server\\OperationParams, instance of Nuwave\\Lighthouse\\Execution\\HttpGraphQLContext)"
             },
             {
-              "line": 47,
+              "line": 43,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php",
               "call": "Nuwave\\Lighthouse\\Http\\GraphQLController::__invoke(instance of Illuminate\\Http\\Request, instance of Nuwave\\Lighthouse\\GraphQL, instance of Illuminate\\Events\\Dispatcher, instance of Laragraph\\Utils\\RequestParser, instance of Nuwave\\Lighthouse\\Execution\\SingleResponse, instance of Nuwave\\Lighthouse\\Execution\\ContextFactory)"
             },
             {
-              "line": 266,
+              "line": 283,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
               "call": "Illuminate\\Routing\\ControllerDispatcher::dispatch(instance of Illuminate\\Routing\\Route, instance of Nuwave\\Lighthouse\\Http\\GraphQLController, '__invoke')"
             },
             {
-              "line": 212,
+              "line": 223,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php",
               "call": "Illuminate\\Routing\\Route::runController()"
             },
             {
-              "line": 808,
+              "line": 822,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Route::run()"
             },
             {
-              "line": 170,
+              "line": 181,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Routing\\Router::Illuminate\\Routing\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Routing\\Router::{closure:Illuminate\\Routing\\Router::runRouteWithinStack():821}(instance of Illuminate\\Http\\Request)"
             },
             {
               "line": 22,
               "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AttemptAuthentication.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():179}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Nuwave\\Lighthouse\\Http\\Middleware\\AttemptAuthentication::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 24,
+              "line": 23,
               "file": "/app/vendor/nuwave/lighthouse/src/Http/Middleware/AcceptJson.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Nuwave\\Lighthouse\\Http\\Middleware\\AcceptJson::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 127,
+              "line": 140,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 807,
+              "line": 821,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Pipeline\\Pipeline::then(instance of Closure)"
             },
             {
-              "line": 786,
+              "line": 802,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::runRouteWithinStack(instance of Illuminate\\Routing\\Route, instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 750,
+              "line": 768,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::runRoute(instance of Illuminate\\Http\\Request, instance of Illuminate\\Routing\\Route)"
             },
             {
-              "line": 739,
+              "line": 758,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
               "call": "Illuminate\\Routing\\Router::dispatchToRoute(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 201,
+              "line": 202,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Routing\\Router::dispatch(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 170,
+              "line": 181,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Foundation\\Http\\Kernel::Illuminate\\Foundation\\Http\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Foundation\\Http\\Kernel::{closure:Illuminate\\Foundation\\Http\\Kernel::dispatchToRouter():199}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 21,
+              "line": 40,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():179}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 31,
+              "line": 30,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 21,
+              "line": 40,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 51,
+              "line": 52,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\TrimStrings::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 27,
+              "line": 28,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\ValidatePostSize::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 110,
+              "line": 109,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 49,
+              "line": 59,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\HandleCors::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 58,
+              "line": 63,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Http\\Middleware\\TrustProxies::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 22,
+              "line": 20,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 209,
+              "line": 220,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
               "call": "Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
             },
             {
-              "line": 127,
-              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
-              "call": "Illuminate\\Pipeline\\Pipeline::Illuminate\\Pipeline\\{closure}(instance of Illuminate\\Http\\Request)"
+              "line": 26,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php",
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 176,
+              "line": 220,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+              "call": "Illuminate\\Http\\Middleware\\ValidatePathEncoding::handle(instance of Illuminate\\Http\\Request, instance of Closure)"
+            },
+            {
+              "line": 140,
+              "file": "/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+              "call": "Illuminate\\Pipeline\\Pipeline::{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():195}:196}(instance of Illuminate\\Http\\Request)"
+            },
+            {
+              "line": 177,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Pipeline\\Pipeline::then(instance of Closure)"
             },
             {
-              "line": 145,
+              "line": 146,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
               "call": "Illuminate\\Foundation\\Http\\Kernel::sendRequestThroughRouter(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 1220,
+              "line": 1225,
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
               "call": "Illuminate\\Foundation\\Http\\Kernel::handle(instance of Illuminate\\Http\\Request)"
             },
             {
-              "line": 17,
+              "line": 20,
               "file": "/app/public/index.php",
               "call": "Illuminate\\Foundation\\Application::handleRequest(instance of Illuminate\\Http\\Request)"
             },
@@ -4165,7 +4008,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
               "file": "/app/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php"
             }
           ],
-          "line": 153,
+          "line": 154,
           "file": "/app/vendor/webonyx/graphql-php/src/Server/Helper.php"
         }
       }
@@ -4187,7 +4030,7 @@ The server <i>SHOULD</i> support these, but is not required.
   "statusText": "OK",
   "status": 200,
   "headers": {
-    "x-powered-by": "PHP/8.2.19",
+    "x-powered-by": "PHP/8.4.28",
     "host": "localhost:4000",
     "date": "<timestamp>",
     "content-type": "application/json",
@@ -4210,7 +4053,7 @@ The server <i>SHOULD</i> support these, but is not required.
   "statusText": "OK",
   "status": 200,
   "headers": {
-    "x-powered-by": "PHP/8.2.19",
+    "x-powered-by": "PHP/8.4.28",
     "host": "localhost:4000",
     "date": "<timestamp>",
     "content-type": "application/json",
@@ -4228,7 +4071,7 @@ The server <i>SHOULD</i> support these, but is not required.
           }
         ],
         "extensions": {
-          "line": 382,
+          "line": 472,
           "file": "/app/vendor/webonyx/graphql-php/src/Language/Parser.php"
         }
       }
@@ -4245,7 +4088,7 @@ The server <i>SHOULD</i> support these, but is not required.
   "statusText": "OK",
   "status": 200,
   "headers": {
-    "x-powered-by": "PHP/8.2.19",
+    "x-powered-by": "PHP/8.4.28",
     "host": "localhost:4000",
     "date": "<timestamp>",
     "content-type": "application/json",
@@ -4263,7 +4106,7 @@ The server <i>SHOULD</i> support these, but is not required.
           }
         ],
         "extensions": {
-          "line": 382,
+          "line": 472,
           "file": "/app/vendor/webonyx/graphql-php/src/Language/Parser.php"
         }
       }
@@ -4280,7 +4123,7 @@ The server <i>SHOULD</i> support these, but is not required.
   "statusText": "OK",
   "status": 200,
   "headers": {
-    "x-powered-by": "PHP/8.2.19",
+    "x-powered-by": "PHP/8.4.28",
     "host": "localhost:4000",
     "date": "<timestamp>",
     "content-type": "application/json",
@@ -4290,16 +4133,16 @@ The server <i>SHOULD</i> support these, but is not required.
   "body": {
     "errors": [
       {
-        "message": "Syntax Error: Expected Name, found Int \"8\"",
+        "message": "Syntax Error: Invalid number, expected digit but got: \"f\"",
         "locations": [
           {
             "line": 1,
-            "column": 3
+            "column": 4
           }
         ],
         "extensions": {
           "line": 382,
-          "file": "/app/vendor/webonyx/graphql-php/src/Language/Parser.php"
+          "file": "/app/vendor/webonyx/graphql-php/src/Language/Lexer.php"
         }
       }
     ]
@@ -4315,7 +4158,7 @@ The server <i>SHOULD</i> support these, but is not required.
   "statusText": "OK",
   "status": 200,
   "headers": {
-    "x-powered-by": "PHP/8.2.19",
+    "x-powered-by": "PHP/8.4.28",
     "host": "localhost:4000",
     "date": "<timestamp>",
     "content-type": "application/json",
@@ -4325,16 +4168,16 @@ The server <i>SHOULD</i> support these, but is not required.
   "body": {
     "errors": [
       {
-        "message": "Syntax Error: Expected Name, found Int \"8\"",
+        "message": "Syntax Error: Invalid number, expected digit but got: \"f\"",
         "locations": [
           {
             "line": 1,
-            "column": 3
+            "column": 4
           }
         ],
         "extensions": {
           "line": 382,
-          "file": "/app/vendor/webonyx/graphql-php/src/Language/Parser.php"
+          "file": "/app/vendor/webonyx/graphql-php/src/Language/Lexer.php"
         }
       }
     ]
@@ -4350,7 +4193,7 @@ The server <i>SHOULD</i> support these, but is not required.
   "statusText": "OK",
   "status": 200,
   "headers": {
-    "x-powered-by": "PHP/8.2.19",
+    "x-powered-by": "PHP/8.4.28",
     "host": "localhost:4000",
     "date": "<timestamp>",
     "content-type": "application/json",

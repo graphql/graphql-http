@@ -38,8 +38,6 @@ jobs:
         workspace:
           - apollo-server
           - express-graphql
-          - graph-client
-          - graphql-helix
           - graphql-yoga
           - mercurius
     env:
@@ -84,7 +82,6 @@ jobs:
       fail-fast: false
       matrix:
         workspace:
-          - deno
           - hotchocolate
           - lighthouse
           - postgraphile
@@ -132,56 +129,22 @@ jobs:
             implementations/${{ matrix.workspace }}/README.md
             implementations/${{ matrix.workspace }}/report.json
 
-  url:
-    needs: [head-commit]
-    if: "${{needs.head-commit.outputs.message != 'docs(examples): converted from e2es'}}"
-    name: URL
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        workspace:
-          - name: thegraph
-            url: https://api.thegraph.com/subgraphs/name/sushiswap/exchange/graphql
-    env:
-      URL: ${{ matrix.workspace.url }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-      - name: Set up node
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: yarn
-      - name: Install
-        run: yarn install --immutable
-      - name: Audit
-        run: yarn tsx scripts/audit-implementation.ts implementations/${{ matrix.workspace.name }}
-      - name: Summary
-        run: cat implementations/${{ matrix.workspace.name }}/README.md >> $GITHUB_STEP_SUMMARY
-      - name: Upload audit report
-        uses: actions/upload-artifact@v4
-        with:
-          name: audit-report-${{ matrix.workspace.name }}
-          # > If multiple paths are provided as input, the least common ancestor of all the search paths will be used as the root directory of the artifact.
-          # https://github.com/actions/upload-artifact#upload-using-multiple-paths-and-exclusions
-          #
-          # Because of this, we include the root README.md to maintain the paths during artifact downloads
-          path: |
-            README.md
-            implementations/${{ matrix.workspace.name }}/README.md
-            implementations/${{ matrix.workspace.name }}/report.json
-
   report:
     name: Report
     runs-on: ubuntu-latest
-    needs: [javascript, docker, url]
+    needs: [javascript, docker]
     if: always()
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      BRANCH: ${{ github.head_ref || github.ref_name }}
+      REPORT_PATHS: README.md implementations
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          token: ${{secrets.BOT_GITHUB_TOKEN}}
+          ref: ${{ env.BRANCH }}
       - name: Download audit reports
         uses: actions/download-artifact@v4
         with:
@@ -189,24 +152,32 @@ jobs:
           merge-multiple: true
       - name: Render servers table
         run: node scripts/render-servers-table.mjs
-      - name: Diff
-        run: git diff --pretty
-      - name: Commit
-        if: github.ref != 'refs/heads/main'
-        uses: stefanzweifel/git-auto-commit-action@v5
+      - name: Check audit report
+        id: report
+        run: |
+          git diff --pretty -- $REPORT_PATHS
+          if test -n "$(git status --porcelain -- $REPORT_PATHS)"; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Commit audit report to branch
+        # forks get a read-only token, so they cant be pushed to
+        if: steps.report.outputs.changed == 'true' && env.BRANCH != 'main' && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add $REPORT_PATHS
+          git commit -m "docs(implementations): audit report"
+          # no rebase, if the branch moved this report is stale and the newer run will commit its own
+          git push origin "HEAD:$BRANCH"
+      - name: Create audit report pull request
+        if: steps.report.outputs.changed == 'true' && env.BRANCH == 'main'
+        uses: peter-evans/create-pull-request@v8
         with:
-          commit_message: 'docs(implementations): audit report'
-          commit_user_name: theguild-bot
-          commit_user_email: bot@the-guild.dev
-          commit_author: theguild-bot <bot@the-guild.dev> # dont use the actor as an author
-      - name: Create PR
-        if: github.ref == 'refs/heads/main'
-        uses: peter-evans/create-pull-request@v7
-        with:
-          token: ${{secrets.BOT_GITHUB_TOKEN}}
+          add-paths: |
+            README.md
+            implementations
           branch: audit-report
-          title: Audit Report
-          body: The audit report has changed in ${{github.event.pull_request.head.sha || github.sha}}.
           commit-message: 'docs(implementations): audit report'
-          committer: theguild-bot <bot@the-guild.dev>
-          author: theguild-bot <bot@the-guild.dev> # dont use the actor as an author
+          title: Audit Report
+          body: The audit report has changed in ${{ github.sha }}.
+          delete-branch: true

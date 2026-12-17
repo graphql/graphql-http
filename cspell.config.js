@@ -16,6 +16,7 @@ const config = {
     'isomorphically',
     'graphi',
     'ruru',
+    'mercurius',
     'concat',
   ],
 };
