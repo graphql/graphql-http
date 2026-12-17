@@ -4,10 +4,9 @@
 
 <ul>
 <li><b>61</b> audits in total</li>
-<li><span style="font-family: monospace">✅</span> <b>47</b> pass</li>
-<li><span style="font-family: monospace">💡</span> <b>6</b> notices (suggestions)</li>
-<li><span style="font-family: monospace">❗️</span> <b>7</b> warnings (optional)</li>
-<li><span style="font-family: monospace">❌</span> <b>1</b> errors (required)</li>
+<li><span style="font-family: monospace">✅</span> <b>51</b> pass</li>
+<li><span style="font-family: monospace">💡</span> <b>4</b> notices (suggestions)</li>
+<li><span style="font-family: monospace">❗️</span> <b>6</b> warnings (optional)</li>
 </ul>
 
 <h2>Passing</h2>
@@ -26,6 +25,8 @@
 <li><code>A5BF</code> MAY use 400 status code when request body is missing on POST</li>
 <li><code>423L</code> MAY use 400 status code on missing {query} parameter</li>
 <li><code>LKJ0</code> MAY use 400 status code on object {query} parameter</li>
+<li><code>LKJ1</code> MAY use 400 status code on number {query} parameter</li>
+<li><code>LKJ2</code> MAY use 400 status code on boolean {query} parameter</li>
 <li><code>LKJ3</code> MAY use 400 status code on array {query} parameter</li>
 <li><code>34A2</code> SHOULD allow string {query} parameter when accepting application/graphql-response+json</li>
 <li><code>13EE</code> MUST allow string {query} parameter when accepting application/json</li>
@@ -37,6 +38,8 @@
 <li><code>0220</code> MUST allow null {variables} parameter when accepting application/json</li>
 <li><code>94B1</code> SHOULD allow null {operationName} parameter when accepting application/graphql-response+json</li>
 <li><code>0221</code> MUST allow null {operationName} parameter when accepting application/json</li>
+<li><code>94B2</code> SHOULD allow null {extensions} parameter when accepting application/graphql-response+json</li>
+<li><code>0222</code> MUST allow null {extensions} parameter when accepting application/json</li>
 <li><code>4760</code> MAY use 400 status code on string {variables} parameter</li>
 <li><code>4763</code> MAY use 400 status code on array {variables} parameter</li>
 <li><code>2EA1</code> SHOULD allow map {variables} parameter when accepting application/graphql-response+json</li>
@@ -64,56 +67,6 @@
 <h2>Notices</h2>
 The server <i>MAY</i> support these, but are truly optional. These are suggestions following recommended conventions.
 <ol>
-<li><code>LKJ1</code> MAY use 400 status code on number {query} parameter
-<details>
-<summary>Response status code is not 400</summary>
-<pre><code class="lang-json">{
-  "statusText": "OK",
-  "status": 200,
-  "headers": {
-    "keep-alive": "timeout=72",
-    "date": "<timestamp>",
-    "content-type": "application/json; charset=utf-8",
-    "content-length": "61",
-    "connection": "keep-alive"
-  },
-  "body": {
-    "errors": [
-      {
-        "message": "Must provide document."
-      }
-    ],
-    "data": null
-  }
-}
-</code></pre>
-</details>
-</li>
-<li><code>LKJ2</code> MAY use 400 status code on boolean {query} parameter
-<details>
-<summary>Response status code is not 400</summary>
-<pre><code class="lang-json">{
-  "statusText": "OK",
-  "status": 200,
-  "headers": {
-    "keep-alive": "timeout=72",
-    "date": "<timestamp>",
-    "content-type": "application/json; charset=utf-8",
-    "content-length": "61",
-    "connection": "keep-alive"
-  },
-  "body": {
-    "errors": [
-      {
-        "message": "Must provide document."
-      }
-    ],
-    "data": null
-  }
-}
-</code></pre>
-</details>
-</li>
 <li><code>6C01</code> MAY use 400 status code on number {operationName} parameter
 <details>
 <summary>Response status code is not 400</summary>
@@ -230,31 +183,6 @@ The server <i>SHOULD</i> support these, but is not required.
     "data": {
       "__typename": "Query"
     }
-  }
-}
-</code></pre>
-</details>
-</li>
-<li><code>94B2</code> SHOULD allow null {extensions} parameter when accepting application/graphql-response+json
-<details>
-<summary>Response status code is not 200</summary>
-<pre><code class="lang-json">{
-  "statusText": "Bad Request",
-  "status": 400,
-  "headers": {
-    "keep-alive": "timeout=72",
-    "date": "<timestamp>",
-    "content-type": "application/json; charset=utf-8",
-    "content-length": "69",
-    "connection": "keep-alive"
-  },
-  "body": {
-    "errors": [
-      {
-        "message": "body/extensions must be object"
-      }
-    ],
-    "data": null
   }
 }
 </code></pre>
@@ -400,20 +328,20 @@ The server <i>SHOULD</i> support these, but is not required.
   "body": {
     "errors": [
       {
-        "message": "Unknown type \"ID\".",
-        "locations": [
-          {
-            "line": 1,
-            "column": 26
-          }
-        ]
-      },
-      {
         "message": "Variable \"$id\" is never used in operation \"CoerceFailure\".",
         "locations": [
           {
             "line": 1,
             "column": 21
+          }
+        ]
+      },
+      {
+        "message": "Unknown type \"ID\".",
+        "locations": [
+          {
+            "line": 1,
+            "column": 26
           }
         ]
       }
@@ -426,32 +354,3 @@ The server <i>SHOULD</i> support these, but is not required.
 </li>
 </ol>
 
-<h2>Errors</h2>
-The server <b>MUST</b> support these.
-<ol>
-<li><code>0222</code> MUST allow null {extensions} parameter when accepting application/json
-<details>
-<summary>Response status code is not 200</summary>
-<pre><code class="lang-json">{
-  "statusText": "Bad Request",
-  "status": 400,
-  "headers": {
-    "keep-alive": "timeout=72",
-    "date": "<timestamp>",
-    "content-type": "application/json; charset=utf-8",
-    "content-length": "69",
-    "connection": "keep-alive"
-  },
-  "body": {
-    "errors": [
-      {
-        "message": "body/extensions must be object"
-      }
-    ],
-    "data": null
-  }
-}
-</code></pre>
-</details>
-</li>
-</ol>
