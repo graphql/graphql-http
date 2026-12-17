@@ -81,7 +81,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
     "keep-alive": "timeout=5",
     "date": "<timestamp>",
     "content-type": "application/json; charset=utf-8",
-    "content-length": "1493",
+    "content-length": "1377",
     "connection": "keep-alive",
     "access-control-allow-origin": "*"
   },
@@ -117,7 +117,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
     "keep-alive": "timeout=5",
     "date": "<timestamp>",
     "content-type": "application/graphql-response+json; charset=utf-8",
-    "content-length": "1493",
+    "content-length": "1377",
     "connection": "keep-alive",
     "access-control-allow-origin": "*"
   },
@@ -153,7 +153,7 @@ The server <i>MAY</i> support these, but are truly optional. These are suggestio
     "keep-alive": "timeout=5",
     "date": "<timestamp>",
     "content-type": "application/json; charset=utf-8",
-    "content-length": "1493",
+    "content-length": "1377",
     "connection": "keep-alive",
     "access-control-allow-origin": "*"
   },
@@ -194,7 +194,7 @@ The server <i>SHOULD</i> support these, but is not required.
     "keep-alive": "timeout=5",
     "date": "<timestamp>",
     "content-type": "application/json; charset=utf-8",
-    "content-length": "3219",
+    "content-length": "2726",
     "connection": "keep-alive",
     "cache-control": "no-store",
     "access-control-allow-origin": "*"
@@ -251,7 +251,7 @@ The server <i>SHOULD</i> support these, but is not required.
     "keep-alive": "timeout=5",
     "date": "<timestamp>",
     "content-type": "application/json; charset=utf-8",
-    "content-length": "3256",
+    "content-length": "2763",
     "connection": "keep-alive",
     "cache-control": "no-store",
     "access-control-allow-origin": "*"
@@ -308,7 +308,7 @@ The server <i>SHOULD</i> support these, but is not required.
     "keep-alive": "timeout=5",
     "date": "<timestamp>",
     "content-type": "application/json; charset=utf-8",
-    "content-length": "6770",
+    "content-length": "5784",
     "connection": "keep-alive",
     "cache-control": "no-store",
     "access-control-allow-origin": "*"

@@ -4,10 +4,9 @@
 
 <ul>
 <li><b>61</b> audits in total</li>
-<li><span style="font-family: monospace">✅</span> <b>49</b> pass</li>
+<li><span style="font-family: monospace">✅</span> <b>51</b> pass</li>
 <li><span style="font-family: monospace">💡</span> <b>4</b> notices (suggestions)</li>
-<li><span style="font-family: monospace">❗️</span> <b>7</b> warnings (optional)</li>
-<li><span style="font-family: monospace">❌</span> <b>1</b> errors (required)</li>
+<li><span style="font-family: monospace">❗️</span> <b>6</b> warnings (optional)</li>
 </ul>
 
 <h2>Passing</h2>
@@ -39,6 +38,8 @@
 <li><code>0220</code> MUST allow null {variables} parameter when accepting application/json</li>
 <li><code>94B1</code> SHOULD allow null {operationName} parameter when accepting application/graphql-response+json</li>
 <li><code>0221</code> MUST allow null {operationName} parameter when accepting application/json</li>
+<li><code>94B2</code> SHOULD allow null {extensions} parameter when accepting application/graphql-response+json</li>
+<li><code>0222</code> MUST allow null {extensions} parameter when accepting application/json</li>
 <li><code>4760</code> MAY use 400 status code on string {variables} parameter</li>
 <li><code>4763</code> MAY use 400 status code on array {variables} parameter</li>
 <li><code>2EA1</code> SHOULD allow map {variables} parameter when accepting application/graphql-response+json</li>
@@ -182,31 +183,6 @@ The server <i>SHOULD</i> support these, but is not required.
     "data": {
       "__typename": "Query"
     }
-  }
-}
-</code></pre>
-</details>
-</li>
-<li><code>94B2</code> SHOULD allow null {extensions} parameter when accepting application/graphql-response+json
-<details>
-<summary>Response status code is not 200</summary>
-<pre><code class="lang-json">{
-  "statusText": "Bad Request",
-  "status": 400,
-  "headers": {
-    "keep-alive": "timeout=72",
-    "date": "<timestamp>",
-    "content-type": "application/json; charset=utf-8",
-    "content-length": "69",
-    "connection": "keep-alive"
-  },
-  "body": {
-    "errors": [
-      {
-        "message": "body/extensions must be object"
-      }
-    ],
-    "data": null
   }
 }
 </code></pre>
@@ -378,32 +354,3 @@ The server <i>SHOULD</i> support these, but is not required.
 </li>
 </ol>
 
-<h2>Errors</h2>
-The server <b>MUST</b> support these.
-<ol>
-<li><code>0222</code> MUST allow null {extensions} parameter when accepting application/json
-<details>
-<summary>Response status code is not 200</summary>
-<pre><code class="lang-json">{
-  "statusText": "Bad Request",
-  "status": 400,
-  "headers": {
-    "keep-alive": "timeout=72",
-    "date": "<timestamp>",
-    "content-type": "application/json; charset=utf-8",
-    "content-length": "69",
-    "connection": "keep-alive"
-  },
-  "body": {
-    "errors": [
-      {
-        "message": "body/extensions must be object"
-      }
-    ],
-    "data": null
-  }
-}
-</code></pre>
-</details>
-</li>
-</ol>
