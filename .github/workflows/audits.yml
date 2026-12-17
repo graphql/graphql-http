@@ -38,7 +38,6 @@ jobs:
         workspace:
           - apollo-server
           - express-graphql
-          - graph-client
           - graphql-helix
           - graphql-yoga
           - mercurius
@@ -84,9 +83,7 @@ jobs:
       fail-fast: false
       matrix:
         workspace:
-          - deno
           - hotchocolate
-          - lighthouse
           - postgraphile
           # TODO: speed up build process
           # - pioneer
@@ -132,50 +129,10 @@ jobs:
             implementations/${{ matrix.workspace }}/README.md
             implementations/${{ matrix.workspace }}/report.json
 
-  url:
-    needs: [head-commit]
-    if: "${{needs.head-commit.outputs.message != 'docs(examples): converted from e2es'}}"
-    name: URL
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        workspace:
-          - name: thegraph
-            url: https://api.thegraph.com/subgraphs/name/sushiswap/exchange/graphql
-    env:
-      URL: ${{ matrix.workspace.url }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-      - name: Set up node
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: yarn
-      - name: Install
-        run: yarn install --immutable
-      - name: Audit
-        run: yarn tsx scripts/audit-implementation.ts implementations/${{ matrix.workspace.name }}
-      - name: Summary
-        run: cat implementations/${{ matrix.workspace.name }}/README.md >> $GITHUB_STEP_SUMMARY
-      - name: Upload audit report
-        uses: actions/upload-artifact@v4
-        with:
-          name: audit-report-${{ matrix.workspace.name }}
-          # > If multiple paths are provided as input, the least common ancestor of all the search paths will be used as the root directory of the artifact.
-          # https://github.com/actions/upload-artifact#upload-using-multiple-paths-and-exclusions
-          #
-          # Because of this, we include the root README.md to maintain the paths during artifact downloads
-          path: |
-            README.md
-            implementations/${{ matrix.workspace.name }}/README.md
-            implementations/${{ matrix.workspace.name }}/report.json
-
   report:
     name: Report
     runs-on: ubuntu-latest
-    needs: [javascript, docker, url]
+    needs: [javascript, docker]
     if: always()
     steps:
       - name: Checkout
