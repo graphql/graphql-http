@@ -7,11 +7,6 @@
     "name": "github-actions[bot]",
     "email": "41898282+github-actions[bot]@users.noreply.github.com"
   },
-  "packages": {
-    "graphql-http": {
-      "changedFilePatterns": ["src/**", "package.json"]
-    }
-  },
   "versionPr": {
     "title": "Versioned release",
     "branch": "bumpy/version-packages"
