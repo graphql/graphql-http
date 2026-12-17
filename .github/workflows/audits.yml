@@ -38,7 +38,6 @@ jobs:
         workspace:
           - apollo-server
           - express-graphql
-          - graphql-helix
           - graphql-yoga
           - mercurius
     env:
@@ -84,6 +83,7 @@ jobs:
       matrix:
         workspace:
           - hotchocolate
+          - lighthouse
           - postgraphile
           # TODO: speed up build process
           # - pioneer

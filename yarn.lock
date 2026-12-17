@@ -4215,26 +4215,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"graphql-helix@npm:^1.13.0":
-  version: 1.13.0
-  resolution: "graphql-helix@npm:1.13.0"
-  peerDependencies:
-    graphql: ^15.3.0 || ^16.0.0
-  checksum: 6628d7b82ab2b8166b178d488aa4099d75fb7745aa8be4f4791367e0f8eb131e07bee0f1bc418ef48afae3f24e61ba3c3e9a926b87e7f210c5b1668ca05c392c
-  languageName: node
-  linkType: hard
-
-"graphql-helix@workspace:implementations/graphql-helix":
-  version: 0.0.0-use.local
-  resolution: "graphql-helix@workspace:implementations/graphql-helix"
-  dependencies:
-    "@types/express": "npm:^4.17.21"
-    express: "npm:^4.18.2"
-    graphql: "npm:^16.8.1"
-    graphql-helix: "npm:^1.13.0"
-  languageName: unknown
-  linkType: soft
-
 "graphql-http@workspace:.":
   version: 0.0.0-use.local
   resolution: "graphql-http@workspace:."
@@ -4950,6 +4930,12 @@ __metadata:
   checksum: e4e35b5c7afe73611dcd328018a70f9ac33d25909d726d6ae85b8198fcdc8fb4b79fc079bc71f608f0d7631e1d4d4d88d6c322d3e243b1eee50469a1bd0f5862
   languageName: node
   linkType: hard
+
+"lighthouse@workspace:implementations/lighthouse":
+  version: 0.0.0-use.local
+  resolution: "lighthouse@workspace:implementations/lighthouse"
+  languageName: unknown
+  linkType: soft
 
 "local-pkg@npm:^0.5.0":
   version: 0.5.0
