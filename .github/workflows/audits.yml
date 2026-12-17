@@ -144,6 +144,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
+          # forks have the branch in their own repo
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           ref: ${{ env.BRANCH }}
       - name: Download audit reports
         uses: actions/download-artifact@v4
@@ -169,6 +171,11 @@ jobs:
           git commit -m "docs(implementations): audit report"
           # no rebase, if the branch moved this report is stale and the newer run will commit its own
           git push origin "HEAD:$BRANCH"
+      - name: Fail on outdated audit report in fork
+        if: steps.report.outputs.changed == 'true' && env.BRANCH != 'main' && github.event.pull_request.head.repo.full_name != github.repository
+        run: |
+          echo "::error::Audit report changed, but it cant be committed to a fork. Please commit the diff above."
+          exit 1
       - name: Create audit report pull request
         if: steps.report.outputs.changed == 'true' && env.BRANCH == 'main'
         uses: peter-evans/create-pull-request@v8
