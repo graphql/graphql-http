@@ -216,8 +216,10 @@ describe('Render audit results to HTML', () => {
 
     await expect(
       htmlValidator({
+        // validates locally, default w3c validator hits the network and flakes
+        validator: 'WHATWG',
         data: document,
       }),
-    ).resolves.toMatchObject({ messages: [] });
+    ).resolves.toMatchObject({ errors: [], warnings: [] });
   });
 });

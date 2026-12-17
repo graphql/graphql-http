@@ -1,0 +1,10 @@
+{
+  "$schema": "../node_modules/@varlock/bumpy/config-schema.json",
+  "baseBranch": "main",
+  "access": "public",
+  "changelog": "github",
+  "publish": {
+    "packManager": "npm",
+    "provenance": true
+  }
+}

@@ -9,6 +9,30 @@ on:
       - main
 
 jobs:
+  bumpy:
+    name: Check bump files
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+      - name: Install
+        run: yarn install --immutable
+      - name: Check
+        run: yarn bumpy ci check
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   check:
     strategy:
       fail-fast: false
