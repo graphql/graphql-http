@@ -19,7 +19,12 @@ import {
   GraphQLError,
 } from 'graphql';
 import { RequestParams } from './common';
-import { isAsyncIterable, isExecutionResult, isObject } from './utils';
+import {
+  isAsyncIterable,
+  isExecutionResult,
+  isObject,
+  PayloadTooLarge,
+} from './utils';
 
 /**
  * The incoming request headers the implementing server should provide.
@@ -258,6 +263,7 @@ export async function parseRequestParams<
           typeof req.body === 'function' ? await req.body() : req.body;
         data = typeof body === 'string' ? JSON.parse(body) : body;
       } catch (err) {
+        if (err instanceof PayloadTooLarge) return err.response;
         throw new Error('Unparsable JSON body');
       }
       if (!isObject(data)) {
@@ -623,6 +629,7 @@ export function createHandler<
       if (isResponse(paramsOrRes)) return paramsOrRes;
       params = paramsOrRes;
     } catch (err) {
+      if (err instanceof PayloadTooLarge) return err.response;
       return makeResponse(err, acceptedMediaType, formatError);
     }
 

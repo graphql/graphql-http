@@ -7,6 +7,8 @@ import {
   OperationContext,
 } from '../handler';
 import { RequestParams } from '../common';
+import { BodyOptions } from '../utils';
+import { readBody } from './utils';
 
 /**
  * The context in the request for the handler.
@@ -74,8 +76,9 @@ export interface RequestContext {
 export async function parseRequestParams(
   req: Http2ServerRequest,
   res: Http2ServerResponse,
+  options: BodyOptions = {},
 ): Promise<RequestParams | null> {
-  const rawReq = toRequest(req, res);
+  const rawReq = toRequest(req, res, options);
   const paramsOrRes = await rawParseRequestParams(rawReq);
   if (!('query' in paramsOrRes)) {
     const [body, init] = paramsOrRes;
@@ -96,7 +99,7 @@ export async function parseRequestParams(
  * @category Server/http2
  */
 export type HandlerOptions<Context extends OperationContext = undefined> =
-  RawHandlerOptions<Http2ServerRequest, RequestContext, Context>;
+  RawHandlerOptions<Http2ServerRequest, RequestContext, Context> & BodyOptions;
 
 /**
  * Create a GraphQL over HTTP spec compliant request handler for
@@ -139,7 +142,7 @@ export function createHandler<Context extends OperationContext = undefined>(
       if (!req.method) {
         throw new Error('Missing request method');
       }
-      const [body, init] = await handle(toRequest(req, res));
+      const [body, init] = await handle(toRequest(req, res, options));
       res.writeHead(init.status, init.statusText, init.headers);
       if (body) {
         res.end(body);
@@ -162,6 +165,7 @@ export function createHandler<Context extends OperationContext = undefined>(
 function toRequest(
   req: Http2ServerRequest,
   res: Http2ServerResponse,
+  { maxBodySize }: BodyOptions,
 ): RawRequest<Http2ServerRequest, RequestContext> {
   if (!req.url) {
     throw new Error('Missing request URL');
@@ -173,13 +177,7 @@ function toRequest(
     url: req.url,
     method: req.method,
     headers: req.headers,
-    body: () =>
-      new Promise<string>((resolve) => {
-        let body = '';
-        req.setEncoding('utf-8');
-        req.on('data', (chunk) => (body += chunk));
-        req.on('end', () => resolve(body));
-      }),
+    body: () => readBody(req, maxBodySize),
     raw: req,
     context: { res },
   };

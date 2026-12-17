@@ -8,6 +8,8 @@ import {
   OperationContext,
 } from '../handler';
 import { RequestParams } from '../common';
+import { BodyOptions } from '../utils';
+import { readBody } from './utils';
 
 /**
  * The context in the request for the handler.
@@ -64,8 +66,11 @@ export interface RequestContext {
  */
 export async function parseRequestParams(
   ctx: ParameterizedContext,
+  options: BodyOptions = {},
 ): Promise<RequestParams | null> {
-  const rawReq = toRequest(ctx);
+  // in case koa has a body parser
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const rawReq = toRequest(ctx, options, (ctx.body || undefined) as any);
   const paramsOrRes = await rawParseRequestParams(rawReq);
   if (!('query' in paramsOrRes)) {
     const [body, init] = paramsOrRes;
@@ -88,7 +93,7 @@ export async function parseRequestParams(
  * @category Server/koa
  */
 export type HandlerOptions<Context extends OperationContext = undefined> =
-  RawHandlerOptions<IncomingMessage, RequestContext, Context>;
+  RawHandlerOptions<IncomingMessage, RequestContext, Context> & BodyOptions;
 
 /**
  * Create a GraphQL over HTTP spec compliant request handler for
@@ -115,25 +120,7 @@ export function createHandler<Context extends OperationContext = undefined>(
   const handle = createRawHandler(options);
   return async function requestListener(ctx) {
     try {
-      const [body, init] = await handle({
-        url: ctx.url,
-        method: ctx.method,
-        headers: ctx.headers,
-        body: () => {
-          if ('body' in ctx.request) {
-            // in case koa has a body parser
-            return ctx.request.body as Record<string, unknown>;
-          }
-          return new Promise<string>((resolve) => {
-            let body = '';
-            ctx.req.setEncoding('utf-8');
-            ctx.req.on('data', (chunk) => (body += chunk));
-            ctx.req.on('end', () => resolve(body));
-          });
-        },
-        raw: ctx.req,
-        context: { res: ctx.response },
-      });
+      const [body, init] = await handle(toRequest(ctx, options));
       ctx.body = body;
       ctx.response.status = init.status;
       ctx.response.message = init.statusText;
@@ -157,22 +144,17 @@ export function createHandler<Context extends OperationContext = undefined>(
 
 function toRequest(
   ctx: ParameterizedContext,
+  { maxBodySize }: BodyOptions,
+  parsedBody?: string | Record<string, unknown>,
 ): RawRequest<IncomingMessage, RequestContext> {
   return {
     url: ctx.url,
     method: ctx.method,
     headers: ctx.headers,
     body: () => {
-      if (ctx.body) {
-        // in case koa has a body parser
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        return ctx.body as any;
-      }
-      return new Promise<string>((resolve) => {
-        let body = '';
-        ctx.req.on('data', (chunk) => (body += chunk));
-        ctx.req.on('end', () => resolve(body));
-      });
+      // in case koa has a body parser
+      const body = 'body' in ctx.request ? ctx.request.body : parsedBody;
+      return readBody(ctx.req, maxBodySize, body as Record<string, unknown>);
     },
     raw: ctx.req,
     context: { res: ctx.response },

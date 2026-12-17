@@ -6,6 +6,7 @@ import {
   OperationContext,
 } from '../handler';
 import { RequestParams } from '../common';
+import { BodyOptions, defaultMaxBodySize, PayloadTooLarge } from '../utils';
 
 /**
  * The necessary API from the fetch environment for the handler.
@@ -69,8 +70,9 @@ export interface FetchAPI {
 export async function parseRequestParams(
   req: Request,
   api: Partial<FetchAPI> = {},
+  options: BodyOptions = {},
 ): Promise<RequestParams | Response> {
-  const rawReq = toRequest(req, api);
+  const rawReq = toRequest(req, api, options);
   const paramsOrRes = await rawParseRequestParams(rawReq);
   if (!('query' in paramsOrRes)) {
     const [body, init] = paramsOrRes;
@@ -81,11 +83,12 @@ export async function parseRequestParams(
 
 /**
  * Handler options when using the fetch adapter.
+ * The size limit applies only to the declared Content-Length.
  *
  * @category Server/fetch
  */
 export type HandlerOptions<Context extends OperationContext = undefined> =
-  RawHandlerOptions<Request, FetchAPI, Context>;
+  RawHandlerOptions<Request, FetchAPI, Context> & BodyOptions;
 
 /**
  * Create a GraphQL over HTTP spec compliant request handler for
@@ -127,7 +130,7 @@ export function createHandler<Context extends OperationContext = undefined>(
   const handler = createRawHandler(options);
   return async function handleRequest(req) {
     try {
-      const [body, init] = await handler(toRequest(req, api));
+      const [body, init] = await handler(toRequest(req, api, options));
       return new api.Response(body, init);
     } catch (err) {
       // The handler shouldnt throw errors.
@@ -144,13 +147,19 @@ export function createHandler<Context extends OperationContext = undefined>(
 
 function toRequest(
   req: Request,
-  api: Partial<FetchAPI> = {},
+  api: Partial<FetchAPI>,
+  { maxBodySize = defaultMaxBodySize }: BodyOptions,
 ): RawRequest<Request, FetchAPI> {
   return {
     method: req.method,
     url: req.url,
     headers: req.headers,
-    body: () => req.text(),
+    body: () => {
+      if (Number(req.headers.get('content-length')) > maxBodySize) {
+        throw new PayloadTooLarge();
+      }
+      return req.text();
+    },
     raw: req,
     context: {
       Response: api.Response || Response,

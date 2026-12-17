@@ -1,3 +1,4 @@
+import { StringDecoder } from 'string_decoder';
 import type { HttpRequest, HttpResponse } from 'uWebSockets.js';
 import {
   createHandler as createRawHandler,
@@ -7,6 +8,7 @@ import {
   OperationContext,
 } from '../handler';
 import { RequestParams } from '../common';
+import { BodyOptions, defaultMaxBodySize, PayloadTooLarge } from '../utils';
 
 /**
  * The context in the request for the handler.
@@ -72,8 +74,9 @@ export async function parseRequestParams(
   req: HttpRequest,
   res: HttpResponse,
   abortedRef: { current: boolean },
+  options: BodyOptions = {},
 ): Promise<RequestParams | null> {
-  const rawReq = toRequest(req, res, abortedRef);
+  const rawReq = toRequest(req, res, abortedRef, options);
   const paramsOrRes = await rawParseRequestParams(rawReq);
   if (!('query' in paramsOrRes)) {
     if (!abortedRef.current) {
@@ -85,6 +88,8 @@ export async function parseRequestParams(
         }
         if (body) {
           res.end(body);
+        } else if (init.status === 413) {
+          res.endWithoutBody(0, true);
         } else {
           res.endWithoutBody();
         }
@@ -101,7 +106,7 @@ export async function parseRequestParams(
  * @category Server/uWebSockets
  */
 export type HandlerOptions<Context extends OperationContext = undefined> =
-  RawHandlerOptions<HttpRequest, RequestContext, Context>;
+  RawHandlerOptions<HttpRequest, RequestContext, Context> & BodyOptions;
 
 /**
  * Create a GraphQL over HTTP spec compliant request handler for
@@ -130,7 +135,9 @@ export function createHandler<Context extends OperationContext = undefined>(
     const abortedRef = { current: false };
     res.onAborted(() => (abortedRef.current = true));
     try {
-      const [body, init] = await handle(toRequest(req, res, abortedRef));
+      const [body, init] = await handle(
+        toRequest(req, res, abortedRef, options),
+      );
       if (!abortedRef.current) {
         res.cork(() => {
           res.writeStatus(`${init.status} ${init.statusText}`);
@@ -139,6 +146,8 @@ export function createHandler<Context extends OperationContext = undefined>(
           }
           if (body) {
             res.end(body);
+          } else if (init.status === 413) {
+            res.endWithoutBody(0, true);
           } else {
             res.endWithoutBody();
           }
@@ -165,7 +174,9 @@ function toRequest(
   req: HttpRequest,
   res: HttpResponse,
   abortedRef: { current: boolean },
+  { maxBodySize = defaultMaxBodySize }: BodyOptions,
 ): RawRequest<HttpRequest, RequestContext> {
+  const contentLength = Number(req.getHeader('content-length'));
   let url = req.getUrl();
   const query = req.getQuery();
   if (query) {
@@ -176,18 +187,25 @@ function toRequest(
     method: req.getMethod().toUpperCase(),
     headers: { get: (key) => req.getHeader(key) },
     body: () =>
-      new Promise<string>((resolve) => {
+      new Promise<string>((resolve, reject) => {
+        if (abortedRef.current) return resolve('');
+        if (contentLength > maxBodySize) return reject(new PayloadTooLarge());
+
+        let size = 0;
         let body = '';
-        if (abortedRef.current) {
-          resolve(body);
-        } else {
-          res.onData((chunk, isLast) => {
-            body += Buffer.from(chunk, 0, chunk.byteLength).toString();
-            if (isLast) {
-              resolve(body);
-            }
-          });
-        }
+        const decoder = new StringDecoder('utf8');
+        res.onData((chunk, isLast) => {
+          if (abortedRef.current || size > maxBodySize) return;
+          size += chunk.byteLength;
+          if (size > maxBodySize) {
+            body = '';
+            reject(new PayloadTooLarge());
+            return;
+          }
+          // uws detaches the buffer when the callback returns
+          body += decoder.write(Buffer.from(chunk));
+          if (isLast) resolve(body + decoder.end());
+        });
       }),
     raw: req,
     context: { res },
