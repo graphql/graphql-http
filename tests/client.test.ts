@@ -129,7 +129,9 @@ it.each([422, 500])(
       fetchFn: async () =>
         new Response(JSON.stringify(result), {
           status,
-          headers: { 'content-type': 'application/graphql-response+json' },
+          headers: {
+            'content-type': 'Application/GraphQL-Response+JSON; charset=utf-8',
+          },
         }),
     });
 
@@ -152,4 +154,23 @@ it('should report a network error for a 400 with application/json', async () => 
   const [request] = texecute(client, { query: 'query {' });
 
   await expect(request).rejects.toBeInstanceOf(NetworkError);
+});
+
+it.each([
+  'Application/GraphQL-Response+JSON',
+  'Application/JSON; charset=utf-8',
+])('should accept a response with content-type %s', async (contentType) => {
+  // headers.get() preserves the mixed-case value from the response.
+  const result = { data: { hello: 'world' } };
+  const client = createClient({
+    url: 'http://localhost',
+    fetchFn: async () =>
+      new Response(JSON.stringify(result), {
+        headers: { 'content-type': contentType },
+      }),
+  });
+
+  const [request] = texecute(client, { query: '{ hello }' });
+
+  await expect(request).resolves.toEqual(result);
 });
