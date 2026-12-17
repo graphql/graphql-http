@@ -12,6 +12,9 @@
       "changedFilePatterns": ["src/**", "package.json"]
     }
   },
+  "versionPr": {
+    "title": "Versioned release"
+  },
   "publish": {
     "packManager": "npm",
     "provenance": true
